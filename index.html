@@ -1,0 +1,3614 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Planificación realista para la vida diaria by Rubén Sbarsky — Guía autodidacta en 5 pasos</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE DISEÑO Y TEMAS (OBLIGATORIO PALETA #0a0e1a / #0f172a / #38bdf8)
+       ========================================================================== */
+    :root {
+      --bg-body: #0a0e1a;
+      --bg-card: #0f172a;
+      --bg-card-alt: #131c33;
+      --bg-nav: rgba(10, 14, 26, 0.96);
+      --border-subtle: #1e3a5f;
+      --border-strong: #2d5588;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
+      --font-size-base: 16px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --nav-height: 60px;
+    }
+
+    [data-theme="light"] {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-alt: #f8fafc;
+      --bg-nav: rgba(255, 255, 255, 0.96);
+      --border-subtle: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --shadow-card: 0 8px 24px -8px rgba(15, 23, 42, 0.12);
+    }
+
+    /* ==========================================================================
+       2. RESET Y BASE RESPONSIVE (OPTIMIZADO PARA SAMSUNG GALAXY A02s 360px+)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--font-size-base);
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    img, svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. BARRA SUPERIOR FIJA, PROGRESO DE LECTURA Y NAVEGACIÓN POR PESTAÑAS
+       ========================================================================== */
+    .reading-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #818cf8);
+      transition: width 0.15s ease-out;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-nav);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      width: 100%;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topbar-row-primary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+    }
+
+    .brand-mini-text {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .brand-mini-text {
+        display: inline;
+      }
+    }
+
+    /* Chips de pestañas */
+    .tabs-scroller {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 2px;
+      flex: 1;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tabs-scroller::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .tabs-scroller::-webkit-scrollbar-thumb {
+      background: var(--border-subtle);
+      border-radius: 4px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+      flex-shrink: 0;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #06121e;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .chip-index-btn {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Barra de utilidades compacta */
+    .topbar-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 40px;
+      padding: 6px 34px 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.88rem;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 4px;
+      display: none;
+    }
+
+    .tool-btn {
+      min-height: 40px;
+      min-width: 40px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       4. PANEL LATERAL ÍNDICE (#dr) SEGÚN ESPECIFICACIÓN ADJUNTA
+       ========================================================================== */
+    #dr {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      bottom: 0;
+      width: min(330px, 88vw);
+      background: #0f172a;
+      border-right: 1px solid #1e3a5f;
+      transform: translateX(-105%);
+      transition: transform 0.25s ease;
+      z-index: 45;
+      overflow-y: auto;
+      padding: 12px;
+      box-shadow: 12px 0 32px rgba(0, 0, 0, 0.65);
+    }
+
+    [data-theme="light"] #dr {
+      background: #ffffff;
+      border-right: 1px solid #cbd5e1;
+    }
+
+    #dr.o {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px 12px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    .drawer-close {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 6px;
+      min-width: 36px;
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    #dr a {
+      display: flex;
+      align-items: center;
+      padding: 11px 12px;
+      border-radius: 8px;
+      color: #e2e8f0;
+      cursor: pointer;
+      min-height: 44px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    [data-theme="light"] #dr a {
+      color: #0f172a;
+    }
+
+    #dr a:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    [data-theme="light"] #dr a:hover {
+      background: rgba(2, 132, 199, 0.08);
+    }
+
+    #dr a.on {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      font-weight: 700;
+      border-left: 3px solid var(--accent);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 42;
+      display: none;
+    }
+
+    .drawer-backdrop.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       5. CONTENEDOR PRINCIPAL, PESTAÑAS Y TIPOGRAFÍA DE CONTENIDO
+       ========================================================================== */
+    .main-container {
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 12px 90px;
+      flex: 1;
+    }
+
+    @media (min-width: 640px) {
+      .main-container {
+        padding: 24px 20px 100px;
+      }
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeTab 0.25s ease-out;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeTab {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero de Inicio con Logo a la izquierda del título */
+    .hero-card {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg-card-alt));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .hero-logo-wrap {
+      flex-shrink: 0;
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: #060b16;
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+    }
+
+    h1.hero-main-title {
+      margin: 0;
+      font-size: clamp(1.32rem, 4.4vw, 2rem);
+      line-height: 1.22;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-author-badge {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 6px 0 0;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Contenedor SVG Hero y Créditos */
+    .svg-stage {
+      width: 100%;
+      max-width: 540px;
+      margin: 16px auto;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #060a14;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .svg-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Tarjetas y bloques */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 22px;
+      }
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    h2.section-title {
+      margin: 0;
+      font-size: clamp(1.3rem, 3.8vw, 1.75rem);
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 18px 0 10px;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    h4 {
+      margin: 14px 0 8px;
+      font-size: 1.02rem;
+      color: var(--text-main);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Etiqueta Añadido */
+    .tag-added {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(129, 140, 248, 0.18);
+      color: #a5b4fc;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    [data-theme="light"] .tag-added {
+      color: #4338ca;
+      background: rgba(99, 102, 241, 0.12);
+    }
+
+    .tag-source {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    /* Callouts y citas */
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: var(--bg-card-alt);
+      padding: 14px 16px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 14px 0;
+    }
+
+    .callout-action {
+      border-left-color: var(--success);
+      background: rgba(52, 211, 153, 0.07);
+    }
+
+    .callout-warn {
+      border-left-color: var(--warning);
+      background: rgba(251, 191, 36, 0.08);
+    }
+
+    /* Tablas adaptables sin desborde en 360px */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 14px 0;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 310px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-card-alt);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Bloques copiables (Plantillas, Prompts, Enlaces) */
+    .copy-block {
+      background: #060b16;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      margin: 14px 0;
+      overflow: hidden;
+    }
+
+    [data-theme="light"] .copy-block {
+      background: #f8fafc;
+    }
+
+    .copy-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(30, 58, 95, 0.45);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    [data-theme="light"] .copy-block-header {
+      background: #e2e8f0;
+    }
+
+    .copy-block pre {
+      margin: 0;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-main);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-alt);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06121e;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #06121e;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* Enlaces externos con botón obligatorio "Abrir enlace en nueva ventana" */
+    .url-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-alt);
+      margin: 12px 0;
+    }
+
+    .url-raw {
+      font-family: monospace;
+      font-size: 0.84rem;
+      word-break: break-all;
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.25);
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+
+    [data-theme="light"] .url-raw {
+      background: #e2e8f0;
+    }
+
+    .url-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Calculadora interactiva del Paso 1 */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .calc-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .calc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .calc-field label {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .calc-field input {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-body);
+      color: var(--text-main);
+      font-size: 1rem;
+    }
+
+    .calc-result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .calc-metric-val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* Checklists interactivas persistentes */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-alt);
+      margin-bottom: 8px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      opacity: 0.72;
+    }
+
+    /* Acordeones Q&A */
+    .qa-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .qa-item {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .qa-question {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      padding: 14px 16px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+    }
+
+    .qa-question:hover {
+      background: var(--accent-soft);
+    }
+
+    .qa-chevron {
+      color: var(--accent);
+      font-weight: 800;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .qa-item.open .qa-chevron {
+      transform: rotate(180deg);
+    }
+
+    .qa-answer {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-card-alt);
+      color: var(--text-main);
+    }
+
+    .qa-item.open .qa-answer {
+      display: block;
+      padding-top: 12px;
+    }
+
+    /* Navegación fija al final de cada pestaña (Anterior / Siguiente) */
+    .tab-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .tab-footer-nav .btn {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    /* ==========================================================================
+       6. BOTONES FLOTANTES MOVIBLES (INICIO Y ARRIBA)
+       ========================================================================== */
+    .floating-draggable {
+      position: fixed;
+      z-index: 50;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent);
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-draggable:active {
+      cursor: grabbing;
+      transform: scale(0.97);
+    }
+
+    #btnFloatHome {
+      bottom: 74px;
+      right: 12px;
+    }
+
+    #btnFloatTop {
+      bottom: 18px;
+      right: 12px;
+    }
+
+    /* Toast de feedback */
+    .toast {
+      position: fixed;
+      bottom: 132px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 70;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Resultados de búsqueda */
+    .search-results-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .search-results-banner.visible {
+      display: block;
+    }
+
+    .search-hit {
+      display: block;
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+      margin-top: 8px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       7. ANIMACIONES SVG Y PREFERS-REDUCED-MOTION
+       ========================================================================== */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes pulseNode {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.16); opacity: 1; }
+    }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -48; }
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .svg-spin-slow {
+      transform-origin: 250px 300px;
+      animation: spinSlow 28s linear infinite;
+    }
+
+    .svg-spin-rev {
+      transform-origin: 250px 300px;
+      animation: spinReverse 20s linear infinite;
+    }
+
+    .svg-pulse {
+      animation: pulseNode 3.2s ease-in-out infinite;
+    }
+
+    .svg-dash {
+      stroke-dasharray: 8 8;
+      animation: flowDash 2.4s linear infinite;
+    }
+
+    .svg-bob {
+      animation: floatBob 4.5s ease-in-out infinite;
+    }
+
+    .svg-paused .svg-spin-slow,
+    .svg-paused .svg-spin-rev,
+    .svg-paused .svg-pulse,
+    .svg-paused .svg-dash,
+    .svg-paused .svg-bob {
+      animation-play-state: paused !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ==========================================================================
+       8. HOJA DE ESTILOS DE IMPRESIÓN / PDF (A4 VERTICAL, 14mm / 12mm)
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+
+      .topbar,
+      #dr,
+      .drawer-backdrop,
+      .floating-draggable,
+      .tab-footer-nav,
+      .svg-controls,
+      .qa-controls,
+      .reading-progress-track,
+      .toast,
+      .btn-copy-action {
+        display: none !important;
+      }
+
+      .main-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+
+      .tab-section {
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
+        margin-bottom: 24px;
+      }
+
+      .card, .hero-card, .callout, .url-card, .qa-item {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #999999 !important;
+        box-shadow: none !important;
+      }
+
+      .qa-answer {
+        display: block !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      th, td {
+        color: #000000 !important;
+        border: 1px solid #888888 !important;
+        background: #ffffff !important;
+      }
+
+      .copy-block, .copy-block pre {
+        background: #f8f8f8 !important;
+        color: #000000 !important;
+        border-color: #888888 !important;
+      }
+
+      .svg-stage {
+        background: #0a0e1a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de progreso de lectura -->
+  <div class="reading-progress-track" aria-hidden="true">
+    <div class="reading-progress-bar" id="readingProgressBar"></div>
+  </div>
+
+  <!-- Barra superior fija -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row-primary">
+        <!-- Logo SVG vectorial fiel al logo adjunto (Escudo + Cerebro/Circuito + Play + IA Tutoriales) -->
+        <a href="#inicio" class="brand-mini" id="brandHomeLink" aria-label="Ir a Inicio">
+          <svg width="34" height="34" viewBox="0 0 100 100" role="img" aria-label="Logo IA Tutoriales">
+            <defs>
+              <linearGradient id="navLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#818cf8"/>
+              </linearGradient>
+            </defs>
+            <path d="M50 6 L88 22 V50 C88 73 71 88 50 95 C29 88 12 73 12 50 V22 Z" fill="#071124" stroke="url(#navLogoGrad)" stroke-width="5"/>
+            <path d="M48 26 C35 26 28 35 28 46 C28 57 35 66 48 66 Z" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
+            <path d="M52 26 C65 26 72 35 72 46 C72 57 65 66 52 66 Z" fill="none" stroke="#818cf8" stroke-width="3.5" stroke-dasharray="4 3"/>
+            <circle cx="50" cy="46" r="13" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+            <polygon points="46,40 57,46 46,52" fill="#38bdf8"/>
+            <text x="50" y="84" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="900" font-family="sans-serif">IA</text>
+          </svg>
+          <span class="brand-mini-text">IA Tutoriales</span>
+        </a>
+
+        <!-- Botón Índice (primer elemento interactivo de navegación según especificación) -->
+        <button class="chip chip-index-btn" id="mb" type="button" aria-label="Abrir índice" aria-expanded="false">☰ Índice</button>
+
+        <!-- Barra horizontal de pestañas temáticas -->
+        <nav class="tabs-scroller" id="tabsNav" aria-label="Secciones del tutorial"></nav>
+      </div>
+
+      <!-- Utilidades: Buscador, Tamaño de fuente, Tema, Imprimir -->
+      <div class="topbar-tools">
+        <div class="search-box">
+          <input type="search" id="searchInput" class="search-input" placeholder="Buscar en todo el tutorial..." aria-label="Buscar en el tutorial">
+          <button type="button" id="searchClear" class="search-clear" aria-label="Limpiar búsqueda">✕</button>
+        </div>
+        <button type="button" class="tool-btn" id="btnFontDec" aria-label="Reducir tamaño de letra" title="Reducir letra">A−</button>
+        <button type="button" class="tool-btn" id="btnFontInc" aria-label="Aumentar tamaño de letra" title="Aumentar letra">A+</button>
+        <button type="button" class="tool-btn" id="btnTheme" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">🌓</button>
+        <button type="button" class="tool-btn" id="btnPrint" aria-label="Imprimir o guardar como PDF" title="Imprimir o PDF">🖨️ PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Panel lateral Índice (#dr) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside id="dr" aria-label="Índice completo del tutorial">
+    <div class="drawer-header">
+      <span>📑 Índice del Tutorial</span>
+      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Cerrar índice">✕</button>
+    </div>
+    <div id="drLinks"></div>
+  </aside>
+
+  <!-- Contenedor principal -->
+  <main class="main-container" id="mainContainer">
+
+    <!-- Banner de resultados de búsqueda global -->
+    <div class="search-results-banner" id="searchResultsBanner" role="region" aria-live="polite"></div>
+
+    <!-- ======================================================================
+         PESTAÑA 0: INICIO
+         ====================================================================== -->
+    <section class="tab-section active" id="tab-inicio" data-tab-id="inicio" data-t="INICIO — Guía en 5 Pasos">
+      <div class="hero-card">
+        <div class="hero-title-row">
+          <!-- Logo integrado en SVG a la izquierda del título principal (solo en INICIO) -->
+          <div class="hero-logo-wrap" aria-hidden="true">
+            <svg width="46" height="46" viewBox="0 0 100 100">
+              <defs>
+                <linearGradient id="heroLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="100%" stop-color="#a855f7"/>
+                </linearGradient>
+              </defs>
+              <path d="M50 6 L88 22 V50 C88 73 71 88 50 95 C29 88 12 73 12 50 V22 Z" fill="#071124" stroke="url(#heroLogoGrad)" stroke-width="5"/>
+              <path d="M48 25 C34 25 27 34 27 45 C27 56 34 65 48 65 Z" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
+              <path d="M52 25 C66 25 73 34 73 45 C73 56 66 65 52 65 Z" fill="none" stroke="#a855f7" stroke-width="3.5" stroke-dasharray="4 3"/>
+              <circle cx="50" cy="45" r="13" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+              <polygon points="46,39 58,45 46,51" fill="#38bdf8"/>
+              <text x="50" y="83" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="900" font-family="sans-serif">IA</text>
+              <text x="50" y="92" text-anchor="middle" fill="#e2e8f0" font-size="6.5" font-weight="700" font-family="sans-serif">TUTORIALES</text>
+            </svg>
+          </div>
+          <div>
+            <h1 class="hero-main-title">Planificación realista para la vida diaria <span class="hero-author-badge">by Rubén Sbarsky</span></h1>
+            <p class="hero-subtitle">Guía autodidacta en cinco pasos para montar un sistema que sobreviva a un miércoles cualquiera.</p>
+          </div>
+        </div>
+
+        <p>Esta guía te enseña a montar un sistema de planificación que aguante un miércoles cualquiera. No necesitas conocimientos previos ni instalar nada: con una libreta, un bolígrafo y cinco minutos cada noche es suficiente.</p>
+
+        <!-- Instancia 1 del SVG HERO ANIMADO (4:5 vertical, montado dinámicamente desde plantilla única) -->
+        <div class="svg-stage" id="svg-host-inicio" role="img" aria-label="Ilustración animada del sistema de planificación realista en 5 pasos: reloj de 1440 minutos, escudo contra el caos del miércoles, anclas de rutina y revisión nocturna"></div>
+        <div class="svg-controls">
+          <button type="button" class="btn btn-sm" id="ix">☰ Ver índice completo</button>
+          <button type="button" class="btn btn-sm" data-toggle-svg>⏸️ Pausar / Reanudar animación</button>
+        </div>
+      </div>
+
+      <!-- Sección 1 del material fuente -->
+      <article class="card">
+        <div class="section-header">
+          <span class="section-kicker">Sección 1 · Punto de partida</span>
+          <h2 class="section-title">1. Cómo usar este tutorial</h2>
+        </div>
+
+        <p><strong>Para quién es.</strong> Para quien cada domingo diseña una semana perfecta y el miércoles ya no queda nada de ella. Si te suena, estás en el sitio correcto.</p>
+
+        <p><strong>Qué tendrás al terminar.</strong></p>
+        <ul>
+          <li>Una hoja con tu espacio libre real calculado, no imaginado.</li>
+          <li>Uno o dos hábitos escritos como citas concretas (con hora, lugar, duración y versión mínima).</li>
+          <li>Una revisión nocturna de cinco minutos funcionando.</li>
+          <li>Catorce días de datos propios para saber qué ajustar.</li>
+        </ul>
+
+        <p><strong>Cuánto tiempo lleva.</strong> Una hora de lectura, otra hora de preparación repartida en tres días y después cinco minutos por noche. El plan de la sección 9 (en la pestaña <em>Sistema y Plan 14 Días</em>) lo ordena día a día.</p>
+
+        <p><strong>Cómo avanzar.</strong> No leas todo de golpe para empezar después. Cada paso termina con un bloque llamado <strong>«Hazlo ahora»</strong>. Hazlo en tu libreta antes de pasar al siguiente. Aprender un método de planificación leyéndolo, sin aplicarlo, repite el error que el método intenta corregir: mucha intención y nada de acción.</p>
+
+        <div class="callout">
+          <p style="margin:0;"><strong>De dónde sale el contenido.</strong> El esqueleto del método (los cinco pasos, las reglas, la plantilla de la cita y los ejemplos 1 a 4) viene del vídeo <em>El Método de Planificación que Realmente Funciona en la Vida Real</em>, del canal Efecto Disciplina. Todo lo demás lo he añadido para que puedas aprender sin ayuda: explicaciones más detalladas, ejemplos con números, hojas de trabajo, un plan de 14 días, criterios para saber si lo estás haciendo bien y referencias de investigación. Los bloques que no proceden del vídeo van marcados como <span class="tag-added">Añadido</span>. Los personajes y los ejemplos 5 a 10 son inventados para ilustrar; no son casos reales.</p>
+        </div>
+      </article>
+
+      <!-- Mapa completo de las 16 secciones del documento original -->
+      <article class="card">
+        <div class="section-header">
+          <span class="section-kicker">Mapa maestro</span>
+          <h2 class="section-title">Estructura completa de la guía (16 bloques)</h2>
+        </div>
+        <ol>
+          <li>Cómo usar este tutorial</li>
+          <li>Por qué fallan los planes del domingo (2.1 Ciclo semanal · 2.2 Persona imaginaria vs real · 2.3 Investigación)</li>
+          <li>Qué necesitas y el método en una página (3.1 Material · 3.2 Alcance · 3.3 Los cinco pasos · 3.4 Test inicial)</li>
+          <li>Paso 1: Planea para tu realidad, no para tu fantasía</li>
+          <li>Paso 2: Convierte tus metas en acciones concretas</li>
+          <li>Paso 3: Usa la regla de la versión mínima</li>
+          <li>Paso 4: Dale a cada tarea una hora y un lugar</li>
+          <li>Paso 5: Revisa, no reinicies</li>
+          <li>Montar el sistema completo (9.1 Hoja semanal · 9.2 Revisión nocturna · 9.3 Lista verificación · 9.4 Plan 14 días · 9.5 Indicadores · 9.6 Adaptaciones)</li>
+          <li>Un caso completo: la primera semana de Marta</li>
+          <li>Diez ejemplos prácticos</li>
+          <li>Buenas prácticas, problemas frecuentes, errores y límites</li>
+          <li>Diez proyectos para practicar</li>
+          <li>Glosario</li>
+          <li>33 preguntas y respuestas (Básico, Avanzado, PRO)</li>
+          <li>Fuentes y referencias</li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 1: FUNDAMENTOS Y DIAGNÓSTICO (Secciones 2 y 3)
+         ====================================================================== -->
+    <section class="tab-section" id="tab-fundamentos" data-tab-id="fundamentos" data-t="Fundamentos y Test Inicial">
+      <div class="section-header">
+        <span class="section-kicker">Secciones 2 y 3</span>
+        <h2 class="section-title">Por qué fallan los planes y el método en una página</h2>
+      </div>
+
+      <article class="card">
+        <h3>2. Por qué fallan los planes del domingo</h3>
+
+        <h4>2.1. El ciclo semanal</h4>
+        <p>El domingo por la noche, delante de una hoja en blanco, aparece la ilusión de que esta vez sí: levantarse a las 5, hacer ejercicio, leer 20 páginas, estudiar 4 horas, aprender inglés, programación y guitarra. Al leerlo se siente casi como una nueva vida.</p>
+        <p>El lunes se cumple todo y uno se siente imparable. El martes todavía se aguanta, aunque la alarma de las 5 suena como un insulto. El miércoles llega la primera excusa: «hoy estoy muy cansado, ya lo compenso mañana». Al domingo siguiente el plan ha desaparecido y está en el fondo de una libreta, junto a los planes perfectos anteriores.</p>
+        <p>Lo más dañino no es el fallo sino la conclusión que se saca después: <strong>«el problema soy yo, no tengo disciplina»</strong>. La fuente sostiene que el problema es otro: se diseñó un plan para una persona que no existe.</p>
+
+        <h4>2.2. La persona imaginaria y la persona real</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimensión del día</th>
+                <th>Persona imaginaria (la del plan)</th>
+                <th>Persona real (la que lo ejecuta)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Energía</strong></td>
+                <td>No se cansa ni tiene días malos</td>
+                <td>Llega con la cabeza frita</td>
+              </tr>
+              <tr>
+                <td><strong>Obligaciones</strong></td>
+                <td>No tiene clases ni trabajo</td>
+                <td>Tiene clases, trabajo o ambas cosas</td>
+              </tr>
+              <tr>
+                <td><strong>Distracciones</strong></td>
+                <td>Silencio total</td>
+                <td>Un móvil que vibra cada pocos minutos</td>
+              </tr>
+              <tr>
+                <td><strong>Traslados</strong></td>
+                <td>Instantáneos y sin retrasos</td>
+                <td>Una hora de autobús, por ejemplo</td>
+              </tr>
+              <tr>
+                <td><strong>Resultado</strong></td>
+                <td>El plan funciona en el papel</td>
+                <td>El plan tiene que sobrevivir al miércoles</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Mientras planifiques para la primera, la segunda seguirá fallando. No por debilidad: se le pidió algo imposible.</p>
+
+        <h4>2.3. Lo que dice la investigación</h4>
+        <div class="callout">
+          <p><span class="tag-added">Añadido (no procede del vídeo)</span> Esta sección explica con datos por qué el diagnóstico anterior es razonable. Las referencias completas están en la pestaña <em>Fuentes</em>.</p>
+          <ul>
+            <li><strong>Nos equivocamos al estimar el tiempo, y casi siempre en la misma dirección.</strong> Kahneman y Tversky llamaron <em>falacia de la planificación</em> a la tendencia a predecir plazos demasiado optimistas. En un estudio de 1994 (Buehler, Griffin y Ross) se preguntó a 37 estudiantes de psicología cuánto tardarían en terminar su trabajo de fin de carrera. Calcularon 33,9 días de media; tardaron 55,5. Solo alrededor del 30 % terminó en el plazo que había previsto. Ni siquiera su estimación del peor caso (unos 49 días) fue suficientemente pesimista. Esto explica por qué el Paso 1 pide medir tu día en vez de recordarlo: tu memoria y tu imaginación son las que calculan mal.</li>
+            <li><strong>Los lunes, los inicios de mes y los cumpleaños empujan a empezar cosas.</strong> Dai, Milkman y Riis (2014) vieron que las búsquedas de «dieta», las visitas al gimnasio y los compromisos con metas personales aumentan después de esas fechas «con aire de comienzo». Querer empezar de nuevo el lunes es, por tanto, un impulso muy común y no un defecto personal. El problema aparece cuando ese impulso se usa como excusa para abandonar el miércoles lo que se puede corregir el jueves (Paso 5).</li>
+            <li><strong>Un fallo aislado pesa menos de lo que parece.</strong> En el estudio de Lally y su equipo (2010), 96 voluntarios intentaron convertir una conducta diaria en hábito durante 84 días. Los autores concluyeron que fallar una oportunidad suelta no afectaba de forma importante al proceso. Quienes eran muy irregulares, en cambio, no llegaron a formar el hábito. De ahí sale la idea de fondo del método: tropezar no es el problema; lo es dejar que un tropiezo se convierta en una racha de ceros.</li>
+            <li><strong>Decidir antes cuándo y dónde ayuda a actuar.</strong> Las llamadas <em>intenciones de implementación</em> («cuando ocurra X, haré Y») se han estudiado durante décadas. Un metaanálisis de Gollwitzer y Sheeran (2006) con 94 pruebas independientes encontró un efecto de tamaño medio a grande (d = 0,65) sobre el cumplimiento de metas, frente a quienes solo se proponían la meta. Es la base de los Pasos 2 y 4.</li>
+          </ul>
+          <p style="margin-bottom:0;"><strong>Una advertencia honesta:</strong> que yo sepa, nadie ha evaluado estos cinco pasos juntos, tal como los presenta el vídeo. Lo que tiene respaldo son piezas sueltas que encajan con él. Trátalo como un método razonable y comprobable por ti mismo, no como una fórmula probada.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>3. Qué necesitas y el método en una página</h3>
+
+        <h4>3.1. Material</h4>
+        <ol>
+          <li><strong>Una hoja en blanco, un cuaderno o una libreta.</strong> Es donde vive el sistema.</li>
+          <li><strong>Un bolígrafo o lápiz.</strong> Mejor lápiz si te gusta corregir.</li>
+          <li><strong>Cinco minutos cada noche, antes de dormir.</strong> Es el único bloque obligatorio de todo el método.</li>
+          <li><strong>Honestidad con tu rutina actual.</strong> Hay que mirar el horario que tienes, no el que te gustaría tener.</li>
+        </ol>
+
+        <h4>3.2. Alcance del método</h4>
+        <p>El método es un marco de organización personal sobre papel. No incluye software, aplicaciones, integraciones con calendarios ni automatizaciones. Todo lo que en otros sistemas hace una herramienta, aquí lo hacen decisiones tomadas por adelantado y rutinas que ya existen en tu día.</p>
+        <p><span class="tag-added">Añadido</span> Si prefieres anotar en el móvil, nada cambia: lo que importa es que escribas la hora, el lugar y la versión mínima, y que hagas la revisión nocturna. El soporte da igual; las reglas son las mismas.</p>
+
+        <h4>3.3. Los cinco pasos de un vistazo</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Paso</th>
+                <th>Qué haces</th>
+                <th>Pregunta o regla de control</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Planea para tu realidad</strong></td>
+                <td>Mides tu día normal y calculas el espacio libre real</td>
+                <td>¿Podría cumplir esto en mi peor martes?</td>
+              </tr>
+              <tr>
+                <td><strong>2. Metas en acciones</strong></td>
+                <td>Escribes cada tarea como algo que se puede empezar en 5 minutos</td>
+                <td>Si otra persona leyera mi nota, ¿sabría exactamente qué hacer?</td>
+              </tr>
+              <tr>
+                <td><strong>3. Versión mínima</strong></td>
+                <td>Defines una versión normal y otra mínima de cada hábito</td>
+                <td>En un día malo nunca hago cero</td>
+              </tr>
+              <tr>
+                <td><strong>4. Hora y lugar</strong></td>
+                <td>Conviertes cada tarea en una cita anclada a una rutina</td>
+                <td>Una tarea sin hora es un deseo; con hora, es una cita</td>
+              </tr>
+              <tr>
+                <td><strong>5. Revisa, no reinicies</strong></td>
+                <td>Dedicas 5 minutos nocturnos a tres preguntas</td>
+                <td>¿Qué cumplí? ¿Qué me frenó? ¿Qué cambio mañana?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Cada paso arregla un fallo concreto del ciclo anterior: el 1 evita el plan imposible, el 2 evita la parálisis al sentarte, el 3 evita el «todo o nada», el 4 evita el «mañana lo hago» y el 5 evita el «empiezo el lunes».</p>
+
+        <h4>3.4. Test inicial: dónde fallas tú</h4>
+        <div class="callout callout-action">
+          <p><span class="tag-added">Añadido</span> Antes de empezar, responde a estas cinco preguntas en tu libreta. No hay respuesta correcta; sirven para saber a qué paso prestarle más atención.</p>
+          <ol>
+            <li>Piensa en tu último plan abandonado. ¿Cuántas horas libres al día suponía que tenías? ¿Sabes cuántas tenías de verdad? <em>(Paso 1)</em></li>
+            <li>Abre tu lista de pendientes. ¿Cuántos puntos empiezan con un verbo concreto y dicen qué recurso y qué cantidad? <em>(Paso 2)</em></li>
+            <li>Cuando llegas agotado, ¿qué haces con una tarea de dos horas? ¿Tienes algo más pequeño preparado? <em>(Paso 3)</em></li>
+            <li>¿Cuántas de tus tareas de esta semana tienen hora, lugar y duración escritos? <em>(Paso 4)</em></li>
+            <li>La última vez que fallaste un día, ¿qué hiciste al siguiente? <em>(Paso 5)</em></li>
+          </ol>
+          <p style="margin-bottom:0;">Si la mayoría de las respuestas apuntan al mismo paso, ese es el que más te va a aportar. Aun así, haz los cinco en orden: se apoyan unos en otros.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 2: PASO 1 — ESPACIO REAL (Sección 4)
+         ====================================================================== -->
+    <section class="tab-section" id="tab-paso1" data-tab-id="paso1" data-t="Paso 1: Planea para tu Realidad">
+      <div class="section-header">
+        <span class="section-kicker">Sección 4 · Paso 1 de 5</span>
+        <h2 class="section-title">Paso 1: Planea para tu realidad, no para tu fantasía</h2>
+      </div>
+
+      <article class="card">
+        <p><strong>Objetivo del paso:</strong> saber cuánto tiempo libre tienes de verdad en un día normal y asegurarte de que tu plan cabe en él, incluso en un día malo.</p>
+
+        <h3>4.1. Por qué sobreestimamos el tiempo disponible</h3>
+        <p>Cuando diseñamos un plan casi nunca pensamos en un martes real. Imaginamos un día en el que nos despertamos descansados, no hay tráfico, nadie escribe y tenemos ganas de hacerlo todo. En un martes real hay clases o trabajo (a veces los dos), una hora de autobús, un regreso a casa sin energía y todavía hay que comer, ducharse y contestar a la familia.</p>
+        <p>Por eso es imposible meter seis horas extra de estudio cada día. No es pereza: esas horas no existen. Además tendemos a imaginar que todo saldrá bien y olvidamos lo que suele cruzarse en el camino, así que casi siempre creemos que las cosas llevarán menos tiempo del que llevan (véase 2.3).</p>
+
+        <h3>4.2. Mide, no recuerdes</h3>
+        <p><span class="tag-added">Añadido</span> El vídeo pide apuntar tu día normal. Aquí propongo hacerlo con una pequeña variación: no lo escribas de memoria, anótalo mientras ocurre.</p>
+        <p>Si escribes tu día de memoria, saldrá la versión optimista, la misma que produjo el plan imposible. Dedica dos días normales (laborables, no extraordinarios) a anotar en la libreta, cada vez que cambies de actividad, la hora y lo que empiezas a hacer. Basta con una línea: «8:05 salgo de casa», «8:55 llego», «13:10 como». Al final del día tendrás un registro de tu vida tal como es, y casi siempre sorprende.</p>
+        <p>No cambies nada durante esos dos días. Se trata de mirar, no de mejorar.</p>
+
+        <h3>4.3. Procedimiento paso a paso</h3>
+        <ol>
+          <li><strong>Coge una hoja en blanco.</strong> Todavía no escribas qué quieres lograr.</li>
+          <li><strong>Anota tu hora real de despertarte</strong>, no la ideal.</li>
+          <li><strong>Suma tus traslados</strong>, ida y vuelta.</li>
+          <li><strong>Apunta tus obligaciones fijas:</strong> clases, jornada laboral y cualquier responsabilidad que no puedas mover.</li>
+          <li><strong>Añade necesidades básicas y domésticas:</strong> comer, asearte, cocinar, atender mensajes y familia.</li>
+          <li><strong>Añade los imprevistos habituales.</strong> Todo el mundo tiene los suyos: retrasos, recados, una llamada que se alarga. Ponles minutos.</li>
+          <li><strong>Calcula el espacio real.</strong> Pasa todo a minutos y resta del total del día (1.440 minutos):</li>
+        </ol>
+
+        <div class="copy-block">
+          <div class="copy-block-header">
+            <span>Fórmula del Espacio Real (1 día = 1.440 min)</span>
+            <button type="button" class="btn btn-sm btn-copy-action" data-copy-target="formulaPaso1">📋 Copiar</button>
+          </div>
+          <pre id="formulaPaso1">Espacio real = 1.440 − sueño − traslados − obligaciones fijas
+               − necesidades básicas − imprevistos habituales</pre>
+        </div>
+        <p>Lo que queda es el único sitio donde cabe tu plan.</p>
+
+        <!-- Calculadora Interactiva Real de Espacio Real -->
+        <div class="callout">
+          <h4 style="margin-top:0;">🧮 Calculadora interactiva de tu Espacio Real (datos de Marta precargados)</h4>
+          <p style="font-size:0.88rem;color:var(--text-muted);">Introduce tus minutos reales de un día laborable normal. El sistema calcula tu espacio real y tu máximo planificable (50 %).</p>
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="calcSleep">Dormir (min)</label>
+              <input type="number" id="calcSleep" value="450" min="0" max="1440">
+            </div>
+            <div class="calc-field">
+              <label for="calcHygiene">Aseo y desayuno (min)</label>
+              <input type="number" id="calcHygiene" value="60" min="0" max="1440">
+            </div>
+            <div class="calc-field">
+              <label for="calcCommute">Traslados ida y vuelta (min)</label>
+              <input type="number" id="calcCommute" value="110" min="0" max="1440">
+            </div>
+            <div class="calc-field">
+              <label for="calcWork">Trabajo / clases con comida (min)</label>
+              <input type="number" id="calcWork" value="510" min="0" max="1440">
+            </div>
+            <div class="calc-field">
+              <label for="calcHome">Cocinar, cenar y recoger (min)</label>
+              <input type="number" id="calcHome" value="130" min="0" max="1440">
+            </div>
+            <div class="calc-field">
+              <label for="calcFamily">Mensajes, llamadas y familia (min)</label>
+              <input type="number" id="calcFamily" value="30" min="0" max="1440">
+            </div>
+            <div class="calc-field">
+              <label for="calcBuffer">Imprevistos habituales (min)</label>
+              <input type="number" id="calcBuffer" value="30" min="0" max="1440">
+            </div>
+          </div>
+          <div class="calc-result-box" aria-live="polite">
+            <div>
+              <div style="font-size:0.8rem;font-weight:700;">ESPACIO REAL</div>
+              <div class="calc-metric-val" id="calcRealOut">120 min</div>
+              <div style="font-size:0.8rem;" id="calcOccupiedOut">Ocupado: 1.320 / 1.440</div>
+            </div>
+            <div>
+              <div style="font-size:0.8rem;font-weight:700;">MÁXIMO PLANIFICABLE (50%)</div>
+              <div class="calc-metric-val" id="calcMaxOut">60 min</div>
+              <div style="font-size:0.8rem;">Margen libre: <span id="calcMarginOut">60 min</span></div>
+            </div>
+          </div>
+        </div>
+
+        <h3>4.4. Un ejemplo con números</h3>
+        <p>Marta (personaje inventado) trabaja de 9:00 a 17:30 en una oficina a casi una hora de casa. Tras dos días de registro, su día normal queda así:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Concepto</th>
+                <th style="text-align:right;">Minutos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Dormir (23:30 a 07:00)</td><td style="text-align:right;">450</td></tr>
+              <tr><td>Aseo y desayuno</td><td style="text-align:right;">60</td></tr>
+              <tr><td>Traslados (55 de ida y 55 de vuelta)</td><td style="text-align:right;">110</td></tr>
+              <tr><td>Trabajo, con la comida incluida</td><td style="text-align:right;">510</td></tr>
+              <tr><td>Cocinar, cenar y recoger</td><td style="text-align:right;">130</td></tr>
+              <tr><td>Mensajes, llamadas y familia</td><td style="text-align:right;">30</td></tr>
+              <tr><td>Imprevistos habituales</td><td style="text-align:right;">30</td></tr>
+              <tr><td><strong>Total ocupado</strong></td><td style="text-align:right;"><strong>1.320</strong></td></tr>
+              <tr><td><strong>Espacio real</strong></td><td style="text-align:right;"><strong>120 (2 horas)</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Marta quería estudiar inglés una hora y hacer una hora de ejercicio. En el papel eran dos horas; en su día real eran todo el espacio libre, sin un minuto para descansar. Y eso en un día normal.</p>
+
+        <h3>4.5. Regla del colchón</h3>
+        <p><span class="tag-added">Añadido</span> No viene del vídeo, pero nace de la misma idea.</p>
+        <p>Como solemos subestimar el tiempo, no llenes el espacio real hasta el borde. Una regla práctica: <strong>no planifiques más de la mitad de tu espacio real.</strong> El resto es descanso, imprevistos y margen de error. No es tiempo perdido: es lo que permite que el plan no se rompa al primer retraso.</p>
+        <p>A Marta le quedan 120 minutos, así que no debería planificar más de 60. Su plan realista será unos 30 minutos de inglés y 20 de ejercicio, con 70 minutos libres de margen.</p>
+
+        <h3>4.6. La prueba de fuego del peor martes</h3>
+        <p>El espacio real mide un día normal. Pero los planes no mueren en los días normales, sino en los malos. Por eso, antes de aceptar cualquier actividad, pasa por esta pregunta:</p>
+        <div class="callout callout-warn">
+          <p style="margin:0;font-size:1.05rem;font-weight:700;">«¿Podría cumplir esto en mi peor martes?»</p>
+        </div>
+        <p>Imagina el peor día razonable de la semana: reunión que se alarga, dolor de cabeza, tren que llega tarde, visita inesperada. Si la respuesta es <strong>no</strong>, la actividad se hace más pequeña. Un plan pequeño que sí cumples vale más que un plan gigante que solo vive en el papel.</p>
+        <p>Marta aplica la prueba: en su peor martes, 30 minutos de inglés más 20 de ejercicio no caben. Tampoco hace falta rendirse: lo que falta es una versión más pequeña, y eso es el Paso 3.</p>
+
+        <h3>4.7. Errores frecuentes en este paso</h3>
+        <ul>
+          <li>Escribir el día de memoria, sin registrarlo.</li>
+          <li>Olvidar los imprevistos habituales y los traslados «de puerta a puerta» (incluir el tiempo de salir de casa y de esperar).</li>
+          <li>Calcular con tu día favorito en lugar de un día normal.</li>
+          <li>Rellenar el espacio real entero, sin colchón.</li>
+          <li>Saltarse la prueba del peor martes porque «esta semana va a ser distinta».</li>
+        </ul>
+
+        <div class="callout callout-action">
+          <h4 style="margin-top:0;">✍️ Hazlo ahora</h4>
+          <p>En tu libreta: (1) anota dos días normales con horas reales; (2) pasa los datos a una tabla de minutos como la de Marta; (3) calcula tu espacio real; (4) divide entre dos y apunta el resultado como tu <strong>máximo planificable</strong>.</p>
+          <p style="margin-bottom:0;"><strong>Lo tienes cuando</strong> puedes decir en voz alta cuántos minutos libres reales tienes en un día normal y cuántos puedes planificar.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 3: PASOS 2 Y 3 — ACCIONES Y VERSIÓN MÍNIMA (Secciones 5 y 6)
+         ====================================================================== -->
+    <section class="tab-section" id="tab-pasos23" data-tab-id="pasos23" data-t="Pasos 2 y 3: Acciones y Versión Mínima">
+      <div class="section-header">
+        <span class="section-kicker">Secciones 5 y 6 · Pasos 2 y 3</span>
+        <h2 class="section-title">Convierte metas en acciones y aplica la versión mínima</h2>
+      </div>
+
+      <!-- PASO 2 -->
+      <article class="card">
+        <h3>5. Paso 2: Convierte tus metas en acciones concretas</h3>
+        <p><strong>Objetivo del paso:</strong> que, al sentarte a trabajar, no tengas que decidir qué hacer. La decisión ya está tomada y escrita.</p>
+
+        <h4>5.1. Deseo, meta y acción</h4>
+        <p>Muchas listas de pendientes contienen frases como «ser más productivo», «aprender a programar» o «estudiar inglés». Ninguna es una tarea ejecutable. Son deseos o metas generales. La fuente distingue dos cosas:</p>
+        <ul>
+          <li><strong>Meta o deseo:</strong> a dónde quieres llegar a largo plazo (dominar un idioma, aprobar un curso).</li>
+          <li><strong>Acción concreta:</strong> qué haces exactamente en los próximos 5 minutos, cuando llega la hora de trabajar.</li>
+        </ul>
+        <p>Las metas sirven para elegir qué hábitos mantener. Las acciones son lo que realmente se ejecuta. Una lista de pendientes debería contener solo acciones.</p>
+
+        <h4>5.2. Qué pasa cuando la tarea es vaga</h4>
+        <p>Te sientas a la mesa con toda la intención y tu lista dice «estudiar inglés». Empiezas a dudar: ¿abro la aplicación, busco un vídeo, saco el libro, repaso lo de la semana pasada, empiezo algo nuevo? Quince minutos después no has estudiado nada y estás viendo vídeos de gatos.</p>
+        <p>La explicación de la fuente es que, con una tarea vaga, el cerebro primero tiene que decidir qué hacer, esa decisión se siente como esfuerzo, y busca la salida más fácil. No hace falta creerse la explicación al pie de la letra: la regla funciona igual. Si la decisión ya está escrita, no hay nada que decidir ni nada de lo que escapar.</p>
+
+        <h4>5.3. La fórmula</h4>
+        <p>Para transformar un pendiente vago en acción concreta, responde a cuatro preguntas:</p>
+        <ol>
+          <li><strong>¿Qué verbo?</strong> Ver, leer, resolver, escribir, anotar (nunca «mejorar» ni «avanzar»).</li>
+          <li><strong>¿Qué recurso exacto?</strong> Qué libro, capítulo, vídeo, lección o archivo.</li>
+          <li><strong>¿Qué cantidad cerrada?</strong> Un número que te diga cuándo has terminado: tres ejercicios, diez tarjetas, 150 palabras.</li>
+          <li><strong>¿Cuál es el primer movimiento?</strong> Lo que harías en los próximos 5 minutos.</li>
+        </ol>
+        <p>Un detalle importante: los «5 minutos» del nombre de la regla no significan que la tarea dure cinco minutos. Significan que el primer movimiento debe ser tan claro que puedas empezarlo ya, sin preguntar nada.</p>
+
+        <h4>5.4. Ejemplos de transformación</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Meta o deseo vago</th>
+                <th>Acción concreta</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Aprender a programar <em>(fuente)</em></td><td>Ver una lección, tomar notas y resolver tres ejercicios</td></tr>
+              <tr><td>Estudiar para el examen <em>(fuente)</em></td><td>Hacer 10 ejercicios del capítulo cuatro</td></tr>
+              <tr><td>Estudiar inglés</td><td>Completar una lección de vocabulario en el cuaderno y escribir cinco frases con las palabras nuevas</td></tr>
+              <tr><td>Ponerme en forma</td><td>Hacer tres series de 10 sentadillas y tres de 10 flexiones en el salón</td></tr>
+              <tr><td>Leer más</td><td>Leer 15 páginas de la novela que está en la mesilla</td></tr>
+              <tr><td>Escribir el informe</td><td>Abrir el documento y redactar el apartado de resultados (unas 150 palabras)</td></tr>
+              <tr><td>Ordenar papeles</td><td>Vaciar el primer cajón de la mesa y decidir qué se tira, qué se archiva y qué se queda</td></tr>
+              <tr><td>Cuidar mis finanzas</td><td>Apuntar en la libreta los gastos de esta semana, con importe y categoría</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>5.5. Si la tarea es grande</h4>
+        <p><span class="tag-added">Añadido</span> El vídeo no trata este caso, pero es de los más habituales.</p>
+        <p>Los proyectos grandes («escribir el trabajo final», «preparar la mudanza») no caben en una sola acción. Lo que haces es trocearlos en pasos pequeños y poner en tu lista <strong>solo el siguiente paso</strong>. «Escribir el trabajo final» pasa a ser, esta semana, «abrir el documento y escribir el esquema de los tres apartados». Cuando termines, el siguiente paso será otro. Así nunca tienes delante un monstruo, solo una tarea de tamaño humano.</p>
+
+        <h4>5.6. Prepara el terreno la noche anterior</h4>
+        <p><span class="tag-added">Añadido</span> Una acción concreta se ejecuta aún mejor si el entorno ya está listo. Al hacer la revisión nocturna (Paso 5), deja el libro abierto en la página, el cuaderno sobre la mesa o la ropa de deporte a la vista. Cada fricción que eliminas por la noche es una decisión menos al día siguiente.</p>
+
+        <h4>5.7. La prueba de lectura externa</h4>
+        <p>Para comprobar si has redactado bien una tarea, pregúntate: <em>«Si otra persona leyera mi nota, ¿sabría exactamente qué hacer?»</em>. Si tuviera que preguntarte qué tema, qué página o cuántos ejercicios, sigues teniendo un deseo y falta precisarlo.</p>
+        <p>Una comprobación rápida de cuatro puntos:</p>
+        <ol>
+          <li>¿Empieza con un verbo físico y observable?</li>
+          <li>¿Nombra el recurso exacto?</li>
+          <li>¿Tiene una cantidad que marque el final?</li>
+          <li>¿Podría empezarla ahora mismo, sin buscar nada ni preguntar nada?</li>
+        </ol>
+        <p>Cuatro síes: es una acción. Cualquier no: reescríbela.</p>
+
+        <h4>5.8. Errores frecuentes en este paso</h4>
+        <ul>
+          <li>Escribir acciones demasiado grandes («estudiar el tema 5 entero»).</li>
+          <li>Poner cantidades vagas («un rato», «un poco», «bastante»).</li>
+          <li>Escribir la meta en lugar de la acción («mejorar mi inglés»).</li>
+          <li>No dejar el recurso a mano y perder los cinco primeros minutos buscándolo.</li>
+        </ul>
+
+        <div class="callout callout-action">
+          <h4 style="margin-top:0;">✍️ Hazlo ahora (Paso 2)</h4>
+          <p>Escribe cinco pendientes que llevas tiempo posponiendo. Reescríbelos con la fórmula de las cuatro preguntas. Pasa cada uno por la prueba de lectura externa; si fallan, reescribe hasta que pasen.</p>
+          <p style="margin-bottom:0;"><strong>Lo tienes cuando</strong> una persona que no sabe nada de tu vida podría ejecutar cualquiera de las cinco notas sin hacerte una sola pregunta.</p>
+        </div>
+      </article>
+
+      <!-- PASO 3 -->
+      <article class="card">
+        <h3>6. Paso 3: Usa la regla de la versión mínima</h3>
+        <p><strong>Objetivo del paso:</strong> que ningún día se quede en cero, por malo que sea.</p>
+
+        <h4>6.1. El error del todo o nada</h4>
+        <p>Son las 22:00, llegas destrozado después de un día horrible y tu plan dice «estudiar 2 horas». Lo normal es pensar «ya no llego, mejor mañana», y no haces nada. El error no es estar cansado. El error es que tu plan solo ofrece dos opciones, todo o nada, y en un día malo siempre gana la nada.</p>
+
+        <h4>6.2. Dos versiones para cada hábito</h4>
+        <p>La fuente propone asignar dos versiones a cada hábito importante:</p>
+        <ul>
+          <li><strong>Versión normal:</strong> lo que haces en un día bueno, con tiempo y energía.</li>
+          <li><strong>Versión mínima:</strong> lo que haces aunque el mundo se esté cayendo.</li>
+        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hábito</th>
+                <th>Versión normal (día bueno)</th>
+                <th>Versión mínima (día malo)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Estudio <em>(fuente)</em></td><td>Estudiar 2 horas</td><td>Estudiar 10 minutos</td></tr>
+              <tr><td>Lectura <em>(fuente)</em></td><td>Leer 20 páginas</td><td>Leer una sola página</td></tr>
+              <tr><td>Inglés</td><td>Una lección de vocabulario y cinco frases (30 min)</td><td>Repasar 10 tarjetas (5 min)</td></tr>
+              <tr><td>Ejercicio</td><td>Rutina de 20 minutos</td><td>5 minutos de estiramientos</td></tr>
+              <tr><td>Diario</td><td>Escribir una página</td><td>Escribir tres frases</td></tr>
+              <tr><td>Orden de la casa</td><td>30 minutos de recogida</td><td>Despejar una sola superficie</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>6.3. Por qué la repetición gana a la perfección</h4>
+        <p>Un hábito se construye repitiéndolo, no haciéndolo perfecto. Fallar un día no lo destruye. Lo que lo destruye es que un día malo se convierta en tres, y tres en una semana entera sin hacer nada. La versión mínima corta esa cadena antes de que empiece: en los días buenos avanzas mucho y en los malos, al menos, no retrocedes.</p>
+        <p>Además hay un efecto práctico frecuente: al empezar con tus diez minutos, muchas veces descubres que no era tan difícil y acabas haciendo media hora. Pero no cuentes con ello. Si ese día haces los diez minutos y te vas a dormir, el día cuenta igual.</p>
+        <div class="callout">
+          <p style="margin:0;"><span class="tag-added">Añadido</span> El estudio de Lally et al. (2010) respalda el punto de fondo: una falta aislada no estropeó la formación del hábito, y la irregularidad fuerte sí lo hizo. La versión mínima es la forma de evitar la irregularidad fuerte sin exigirte lo imposible. Eso no significa que baste con hacer algo cualquier día: el estudio también mostró que formar un hábito lleva semanas o meses, no «21 días».</p>
+        </div>
+
+        <h4>6.4. Cómo diseñar una buena versión mínima</h4>
+        <p><span class="tag-added">Añadido</span> No cualquier versión pequeña sirve. Una buena versión mínima cumple cuatro condiciones:</p>
+        <ol>
+          <li><strong>Dura diez minutos o menos.</strong> Cuanto más corta, mejor; cinco es ideal.</li>
+          <li><strong>No necesita preparación.</strong> Si tienes que buscar, montar o instalar algo, ya no es mínima.</li>
+          <li><strong>Conserva el gesto.</strong> Se hace a la misma hora, en el mismo sitio y con el mismo recurso que la normal. Así el hábito no se interrumpe, solo se encoge.</li>
+          <li><strong>No te da vergüenza.</strong> No es un castigo ni un trámite. Cumplirla cuenta como cumplir.</li>
+        </ol>
+        <p>La prueba definitiva: <em>¿podría hacerla a las 23:00 después de mi peor martes?</em> Si no, es demasiado grande.</p>
+
+        <h4>6.5. Decide de antemano cuándo se activa</h4>
+        <p><span class="tag-added">Añadido</span> Si esperas a estar agotado para decidir si haces la normal o la mínima, vuelves a negociar contigo. Mejor fijar una regla por adelantado:</p>
+        <div class="copy-block">
+          <div class="copy-block-header">
+            <span>Regla de activación de la Versión Mínima</span>
+            <button type="button" class="btn btn-sm btn-copy-action" data-copy-target="reglaActivacionTxt">📋 Copiar</button>
+          </div>
+          <pre id="reglaActivacionTxt">«Si a las 21:30 todavía no he empezado la versión normal, hago la mínima y ya.»</pre>
+        </div>
+        <p>La hora puede ser otra, pero tiene que estar escrita. En un día malo, tu única tarea es obedecer una regla que ya escribiste con la cabeza fría.</p>
+
+        <h4>6.6. Cuándo la mínima es una señal de alarma</h4>
+        <p><span class="tag-added">Añadido</span> La versión mínima es una red de seguridad, no la forma habitual de trabajar. Si durante dos semanas seguidas haces la mínima más de la mitad de los días, no tienes un problema de disciplina: la versión normal es demasiado grande para tu vida. Vuelve al Paso 1, recalcula tu espacio real y reduce la normal.</p>
+
+        <h4>6.7. Errores frecuentes en este paso</h4>
+        <ul>
+          <li>Definir una mínima que en realidad es una tarea mediana (45 minutos «a cualquier ritmo»).</li>
+          <li>Sentir que la mínima «no cuenta» y saltársela. Cuenta.</li>
+          <li>Usar la mínima por pereza un día normal. Si tienes energía, haz la normal; la mínima es para cuando no la tienes.</li>
+          <li>No escribirla, y descubrir a las 22:00 que no recuerdas cuál era.</li>
+        </ul>
+
+        <div class="callout callout-action">
+          <h4 style="margin-top:0;">✍️ Hazlo ahora (Paso 3)</h4>
+          <p>Elige uno o dos hábitos que quieras sostener esta semana (no más). Escribe para cada uno la versión normal, la versión mínima y la regla de activación («si a las… todavía no he empezado…»). Pasa la mínima por la prueba de las 23:00 después del peor martes.</p>
+          <p style="margin-bottom:0;"><strong>Lo tienes cuando</strong> puedes ejecutar la mínima sin pensarlo, incluso agotado.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 4: PASOS 4 Y 5 — CITAS Y REVISIÓN NOCTURNA (Secciones 7 y 8)
+         ====================================================================== -->
+    <section class="tab-section" id="tab-pasos45" data-tab-id="pasos45" data-t="Pasos 4 y 5: Citas y Revisión Nocturna">
+      <div class="section-header">
+        <span class="section-kicker">Secciones 7 y 8 · Pasos 4 y 5</span>
+        <h2 class="section-title">Dale hora y lugar a cada tarea y revisa sin reiniciar</h2>
+      </div>
+
+      <!-- PASO 4 -->
+      <article class="card">
+        <h3>7. Paso 4: Dale a cada tarea una hora y un lugar</h3>
+        <p><strong>Objetivo del paso:</strong> convertir la intención en una cita contigo mismo, con la decisión ya tomada.</p>
+
+        <h4>7.1. «Mañana» no es una hora</h4>
+        <p>«Mañana estudio» es la trampa más común. Llega el día, la mañana se va en otras cosas, por la tarde te dices «más tarde» y por la noche «ya es tarde, mañana». <strong>«Mañana» no es una hora, es una esperanza.</strong> Una lista de tareas te dice qué hacer, pero no cuándo ni dónde. Ese detalle cambia por completo la probabilidad de que ocurra.</p>
+
+        <h4>7.2. Los cinco elementos de una cita</h4>
+        <p>El ejemplo de la fuente:</p>
+        <div class="callout">
+          <p style="margin:0;font-style:italic;">«Mañana a las 7 de la noche, después de cenar, voy a estudiar matemáticas en mi escritorio durante 30 minutos.»</p>
+        </div>
+        <p>Contiene cinco datos:</p>
+        <ol>
+          <li><strong>Hora exacta:</strong> a las 7 de la noche.</li>
+          <li><strong>Ancla:</strong> después de cenar.</li>
+          <li><strong>Actividad concreta:</strong> estudiar matemáticas (con el Paso 2, sería «hacer 10 ejercicios del capítulo cuatro»).</li>
+          <li><strong>Lugar físico:</strong> en mi escritorio.</li>
+          <li><strong>Duración definida:</strong> durante 30 minutos.</li>
+        </ol>
+        <p>Si decides todo esto por adelantado, al llegar la hora no tienes que pensar ni negociar: solo seguir lo que dejaste preparado.</p>
+
+        <div class="copy-block">
+          <div class="copy-block-header">
+            <span>Plantilla de Cita Contigo Mismo</span>
+            <button type="button" class="btn btn-sm btn-copy-action" data-copy-target="plantillaCitaTxt">📋 Copiar</button>
+          </div>
+          <pre id="plantillaCitaTxt">Cuando [ancla] (hacia las [hora]), voy a [acción concreta del Paso 2]
+en [lugar] durante [duración].
+Si es un día malo: [versión mínima del Paso 3].</pre>
+        </div>
+
+        <h4>7.3. Anclar a rutinas que ya existen</h4>
+        <p>La forma más eficaz de no olvidar una tarea nueva es colgarla de algo que ya haces todos los días sin falta. La fuente da tres ejemplos:</p>
+        <ol>
+          <li>Después de desayunar.</li>
+          <li>Al llegar a casa.</li>
+          <li>Después de cenar.</li>
+        </ol>
+        <p>Esas rutinas ya forman parte estable de tu día, así que ya no dependes de acordarte.</p>
+        <div class="callout">
+          <p style="margin:0;"><span class="tag-added">Añadido: qué hace buena a un ancla</span> Una buena ancla (a) ocurre todos los días, o todos los días que aplican; (b) tiene un final claro que sabes reconocer (terminar de recoger la cena, cerrar la puerta de casa); (c) está cerca del lugar donde harás la tarea. Las malas anclas son vagas: «cuando tenga un rato», «a media tarde», «cuando me apetezca». Si el ancla puede no ocurrir o es imprecisa, no ancla nada.</p>
+        </div>
+
+        <h4>7.4. Procedimiento paso a paso</h4>
+        <ol>
+          <li>Elige una acción concreta del Paso 2.</li>
+          <li>Elige una rutina fija que coincida con tu espacio real del Paso 1.</li>
+          <li>Asigna hora aproximada, lugar físico y duración exacta.</li>
+          <li>Escríbelo como una cita. La regla de oro: <em>una tarea sin hora es solo un deseo; una tarea con hora es una cita contigo.</em></li>
+        </ol>
+        <p><span class="tag-added">Añadido (respaldo)</span> Este formato es una <em>intención de implementación</em> («cuando ocurra X, haré Y»). Los estudios las asocian con un mayor cumplimiento de las metas (véase 2.3). Funciona sobre todo cuando la meta ya te importa: si no te interesa de verdad, ninguna cita bien escrita te va a salvar.</p>
+
+        <h4>7.5. Una ventana de rescate (opcional)</h4>
+        <p><span class="tag-added">Añadido</span> Cuando tengas el sistema funcionando, puedes añadir a las tareas importantes una segunda franja de recuperación el mismo día: «si no puedo a las 20:45, lo hago antes de dormir». Es una cita de repuesto, no una excusa para retrasar la primera. Si casi siempre acabas usando el repuesto, mueve la cita principal a esa hora (Paso 5).</p>
+
+        <h4>7.6. Errores frecuentes en este paso</h4>
+        <ul>
+          <li>Escribir solo la hora y olvidar el lugar o la duración.</li>
+          <li>Elegir anclas imprecisas.</li>
+          <li>Citar tareas del Paso 2 mal redactadas: tendrás una cita perfecta con una tarea vaga, y llegarás al escritorio a la hora exacta sin saber por dónde empezar.</li>
+          <li>Meter demasiadas citas el mismo día. Con una o dos al día basta para empezar.</li>
+        </ul>
+
+        <div class="callout callout-action">
+          <h4 style="margin-top:0;">✍️ Hazlo ahora (Paso 4)</h4>
+          <p>Toma una acción del Paso 2 y conviértela en cita completa con la plantilla. Hazlo para cada hábito que elegiste en el Paso 3. Revisa que cada cita nombre una ancla real y que su hora quepa en tu espacio real.</p>
+          <p style="margin-bottom:0;"><strong>Lo tienes cuando</strong> cada cita responde a las cinco preguntas: ¿cuándo, después de qué, qué, dónde y cuánto?</p>
+        </div>
+      </article>
+
+      <!-- PASO 5 -->
+      <article class="card">
+        <h3>8. Paso 5: Revisa, no reinicies</h3>
+        <p><strong>Objetivo del paso:</strong> mantener el plan vivo toda la semana, corrigiéndolo cada noche en vez de abandonarlo.</p>
+
+        <h4>8.1. La trampa del próximo lunes</h4>
+        <p>Tu plan nunca va a funcionar perfecto. Habrá días en los que se te escape una tarea, te pongas enfermo, aparezca un examen sorpresa o surja un problema. Es normal. El problema no es fallar; es lo que haces justo después.</p>
+        <p>La trampa funciona así: el miércoles fallas, el jueves piensas «ya he arruinado la semana, empiezo de nuevo el lunes», y el lunes haces un plan nuevo, más bonito y más ambicioso. Plan nuevo, fracaso, culpa, plan nuevo. Vivir esperando al próximo lunes es una manera elegante de no avanzar nunca.</p>
+
+        <h4>8.2. El protocolo nocturno de tres preguntas</h4>
+        <p>En lugar de tirar el plan cuando algo falla, dedica <strong>cinco minutos cada noche, antes de dormir</strong>, a responder por escrito:</p>
+        <ol>
+          <li><strong>¿Qué cumplí hoy?</strong> Cuenta también las versiones mínimas.</li>
+          <li><strong>¿Qué me frenó?</strong> Busca el obstáculo concreto: cansancio, horarios irreales, una tarea vaga, un imprevisto.</li>
+          <li><strong>¿Qué voy a cambiar mañana?</strong> Un ajuste específico, no una promesa de esforzarte más.</li>
+        </ol>
+        <div class="callout">
+          <p style="margin:0;"><span class="tag-added">Añadido: cómo hacerlo sostenible</span> Ancla la revisión a algo fijo: «después de lavarme los dientes, en la mesilla». Escribe una línea por pregunta; no hace falta más. Si un día estás muerto de sueño, escribe solo la primera pregunta. Una revisión corta siempre vale más que una larga que no haces.</p>
+        </div>
+
+        <h4>8.3. Los fallos son información</h4>
+        <p>Imagina que en la revisión descubres que nunca consigues estudiar a las 19:00 porque en tu casa la cena siempre se alarga. En el enfoque tradicional eso es un fracaso personal. En este método <strong>no es un fracaso, es información.</strong> Mueves la cita a las 20:00 y sigues con tu semana.</p>
+        <p>Con cada revisión, tu plan se parece menos a una fantasía y más a tu vida real.</p>
+        <p><span class="tag-added">Añadido: guía rápida para convertir el obstáculo en ajuste</span></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Qué te frenó</th>
+                <th>Qué tipo de problema es</th>
+                <th>Qué ajuste hacer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Un día de cansancio extremo, puntual</td><td>Día malo</td><td>Nada: haz la versión mínima y sigue</td></tr>
+              <tr><td>Cansancio constante a esa hora</td><td>Hora mal elegida</td><td>Mover la cita a otra franja o a otra ancla</td></tr>
+              <tr><td>Choque de horarios (la cena se alarga)</td><td>Hora irreal</td><td>Mover la hora (de 19:00 a 20:00)</td></tr>
+              <tr><td>No sabía por dónde empezar</td><td>Tarea vaga</td><td>Reescribirla con la fórmula del Paso 2</td></tr>
+              <tr><td>Se me olvidó</td><td>Ancla débil</td><td>Cambiar el ancla o dejar el material a la vista</td></tr>
+              <tr><td>Me quedé dormido o distraído antes de empezar</td><td>Lugar o secuencia</td><td>Empezar antes de sentarte, o cambiar de sitio</td></tr>
+              <tr><td>Era demasiado largo</td><td>Tamaño excesivo</td><td>Reducir la versión normal; revisar el Paso 1</td></tr>
+              <tr><td>Enfermedad, examen sorpresa, imprevisto real</td><td>Circunstancia</td><td>No rediseñes nada: solo mínimas hasta recuperar el ritmo</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>8.4. La regla de los dos intentos</h4>
+        <p><span class="tag-added">Añadido</span> Si una misma cita falla dos veces por el mismo motivo, cambia el plan, no a ti. Insistir tres veces con la misma hora que ya sabes que no funciona no demuestra constancia; demuestra que no estás usando la revisión.</p>
+
+        <h4>8.5. Una revisión semanal de diez minutos (opcional)</h4>
+        <p><span class="tag-added">Añadido</span> El domingo por la noche ya no sirve para diseñar la semana perfecta. Úsalo para mirar tus siete notas nocturnas, contar los días en los que hiciste algo (normal o mínimo) y <strong>elegir un solo cambio</strong> para la semana siguiente. Un cambio, no diez. Así el impulso del domingo, que existe de todos modos, trabaja a tu favor en vez de generar planes imposibles.</p>
+
+        <h4>8.6. Qué es un plan vivo</h4>
+        <p>Un plan no se rompe cuando fallas; se rompe cuando dejas de corregirlo. El plan perfecto no es el que se ve bonito el domingo por la noche, sino el que sigue en pie toda la semana gracias a ajustes diarios de cinco minutos.</p>
+
+        <h4>8.7. Errores frecuentes en este paso</h4>
+        <ul>
+          <li>Revisar solo cuando te ha ido mal. Revisa también las noches buenas: ahí ves qué funciona.</li>
+          <li>Convertir la revisión en un juicio sobre tu carácter. Describe hechos, no te califiques.</li>
+          <li>Alargarla: si dura veinte minutos, dejarás de hacerla.</li>
+          <li>Proponerte «esforzarme más» como ajuste. Un ajuste real cambia la hora, el lugar, el tamaño o la redacción.</li>
+        </ul>
+
+        <div class="callout callout-action">
+          <h4 style="margin-top:0;">✍️ Hazlo ahora (Paso 5)</h4>
+          <p>Esta noche, aunque todavía no tengas plan, haz el protocolo con tu día de hoy. Escribe tus tres respuestas en una línea cada una. Fíjate en cuánto tardas y en dónde lo harás mañana.</p>
+          <p style="margin-bottom:0;"><strong>Lo tienes cuando</strong> has hecho la revisión siete noches seguidas, o has dejado una noche en blanco y has retomado la siguiente sin empezar de cero.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 5: SISTEMA COMPLETO Y PLAN DE 14 DÍAS (Sección 9)
+         ====================================================================== -->
+    <section class="tab-section" id="tab-sistema" data-tab-id="sistema" data-t="Sistema Completo y Plan 14 Días">
+      <div class="section-header">
+        <span class="section-kicker">Sección 9 · Implementación</span>
+        <h2 class="section-title">9. Montar el sistema completo</h2>
+      </div>
+
+      <article class="card">
+        <p>Los cinco pasos se aprenden por separado, pero se usan juntos en una sola hoja. Esta sección reúne las plantillas, el calendario de arranque y la forma de saber si todo funciona.</p>
+
+        <h3>9.1. Hoja de trabajo semanal</h3>
+        <p>Cópiala en tu libreta (a mano, ocupa una página).</p>
+        <div class="copy-block">
+          <div class="copy-block-header">
+            <span>Plantilla: Hoja de Trabajo Semanal</span>
+            <button type="button" class="btn btn-sm btn-copy-action" data-copy-target="hojaSemanalTxt">📋 Copiar</button>
+          </div>
+          <pre id="hojaSemanalTxt">HOJA SEMANAL  ·  semana del ____ al ____
+
+1. MI ESPACIO REAL (día normal, en minutos)
+   Total del día ............................ 1.440
+   − Dormir ................................. ____
+   − Traslados .............................. ____
+   − Obligaciones fijas (trabajo, clases) ... ____
+   − Necesidades básicas y casa ............. ____
+   − Imprevistos habituales ................. ____
+   = ESPACIO REAL ........................... ____
+   MÁXIMO PLANIFICABLE (la mitad) ........... ____
+
+2. MIS HÁBITOS (uno o dos)
+   Hábito: ______________________________
+   Acción concreta: _____________________________________
+   Versión normal: ______________   Versión mínima: ______________
+   Activación de la mínima: «Si a las ____ no he empezado, hago la mínima.»
+   Cita: Cuando [ancla] (hacia las ____), en [lugar], durante ____ min.
+
+3. REGISTRO
+   N = versión normal · M = versión mínima · 0 = nada · D = descanso decidido
+              L    M    X    J    V    S    D
+   Hábito 1
+   Hábito 2
+
+4. UN SOLO CAMBIO PARA LA SEMANA QUE VIENE: __________________</pre>
+        </div>
+        <p>Una aclaración sobre la <strong>D</strong>: un descanso decidido de antemano (por ejemplo, «los viernes salgo y no hago ejercicio») es parte del plan, no un fallo. Lo que cuenta como cero es no hacer nada sin haberlo decidido.</p>
+
+        <h3>9.2. Plantilla de revisión nocturna</h3>
+        <div class="copy-block">
+          <div class="copy-block-header">
+            <span>Plantilla: Revisión Nocturna (5 minutos)</span>
+            <button type="button" class="btn btn-sm btn-copy-action" data-copy-target="revisionNocturnaTxt">📋 Copiar</button>
+          </div>
+          <pre id="revisionNocturnaTxt">Fecha: ______
+¿Qué cumplí hoy? (incluye las mínimas) ______________________
+¿Qué me frenó? ______________________________________________
+¿Qué voy a cambiar mañana? __________________________________
+Dejo preparado para mañana: _________________________________</pre>
+        </div>
+
+        <h3>9.3. Lista de verificación antes de empezar la semana (Interactiva)</h3>
+        <p>Antes de dar por terminado tu diseño, comprueba que cumples estos puntos (se guardan automáticamente en tu dispositivo):</p>
+        <div id="checklistPreStart">
+          <label class="check-item" data-check-id="chk-1">
+            <input type="checkbox">
+            <span><strong>1. Espacio real verificado.</strong> Tus tareas caben dentro del tiempo libre real tras restar sueño, traslados, trabajo o clases, comidas y aseo.</span>
+          </label>
+          <label class="check-item" data-check-id="chk-2">
+            <input type="checkbox">
+            <span><strong>2. Cero deseos ambiguos.</strong> Cada pendiente indica qué recurso usar y qué acción física hacer.</span>
+          </label>
+          <label class="check-item" data-check-id="chk-3">
+            <input type="checkbox">
+            <span><strong>3. Plan de emergencia listo.</strong> Cada hábito importante tiene escrita su versión mínima junto a la normal.</span>
+          </label>
+          <label class="check-item" data-check-id="chk-4">
+            <input type="checkbox">
+            <span><strong>4. Citas completas.</strong> Cada tarea tiene hora, lugar, duración y una rutina a la que engancharse.</span>
+          </label>
+          <label class="check-item" data-check-id="chk-5">
+            <input type="checkbox">
+            <span><strong>5. Revisión nocturna reservada.</strong> Tienes apartados tus cinco minutos antes de dormir.</span>
+          </label>
+          <label class="check-item" data-check-id="chk-6">
+            <input type="checkbox">
+            <span><span class="tag-added">Añadido</span> <strong>6. Regla del colchón y foco.</strong> No planifiques más de la mitad de tu espacio real y no empieces con más de dos hábitos a la vez.</span>
+          </label>
+        </div>
+
+        <h3>9.4. Plan de 14 días</h3>
+        <p><span class="tag-added">Añadido</span> Es una propuesta para empezar con orden. El vídeo no la incluye.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Día</th>
+                <th>Qué haces</th>
+                <th>Tiempo aproximado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>0</strong></td><td>Lees las secciones 1 a 3. Haces el test inicial. Escribes de memoria cómo es tu día normal (será un borrador). Eliges uno o dos hábitos para empezar.</td><td>45–60 min</td></tr>
+              <tr><td><strong>1 y 2</strong></td><td>Registras tu día real con las horas, sin cambiar nada. Pruebas la revisión nocturna de tres preguntas aunque aún no tengas plan.</td><td>Unos minutos repartidos + 5 min por la noche</td></tr>
+              <tr><td><strong>3</strong></td><td>Calculas tu espacio real y tu máximo planificable. Pasas la prueba del peor martes. Escribes tus acciones concretas (Paso 2), versiones normal y mínima (Paso 3) y citas (Paso 4). Preparas el sitio para mañana.</td><td>40 min</td></tr>
+              <tr><td><strong>4 a 10</strong></td><td>Ejecutas. Cada noche, revisión de 5 minutos. Anotas N, M, 0 o D en el registro.</td><td>5 min por noche + el hábito</td></tr>
+              <tr><td><strong>Noche del 10</strong></td><td>Revisión semanal: cuentas los días con algo hecho, miras las siete notas y eliges un solo cambio.</td><td>10 min</td></tr>
+              <tr><td><strong>11 a 13</strong></td><td>Ejecutas con el cambio aplicado. Si en la primera semana hiciste algo (normal o mínimo) al menos cinco de siete días, añades un segundo hábito siguiendo los Pasos 2, 3 y 4.</td><td>5 min por noche + los hábitos</td></tr>
+              <tr><td><strong>14</strong></td><td>Balance con los indicadores de 9.5. Decides: seguir igual, ajustar o añadir.</td><td>15 min</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>9.5. Cómo saber si funciona</h3>
+        <p><span class="tag-added">Añadido</span> Cuatro indicadores que puedes contar en la libreta.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Indicador</th>
+                <th>Qué cuentas</th>
+                <th>Qué buscar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Días sin cero</strong></td><td>De 7 días, cuántos hiciste al menos la versión mínima o tenías un descanso decidido</td><td>Cinco o más es un buen comienzo (orientación mía, no un dato científico). No persigas 7 de 7</td></tr>
+              <tr><td><strong>Reinicios</strong></td><td>Cuántas veces abandonaste el plan para «empezar de nuevo»</td><td>Cero</td></tr>
+              <tr><td><strong>Ajustes escritos</strong></td><td>Cuántos cambios hiciste a partir de la revisión nocturna</td><td>Al menos uno por semana al principio. Si cero y todo se cae, no estás revisando</td></tr>
+              <tr><td><strong>Proporción de mínimas</strong></td><td>Qué parte de las sesiones fueron mínimas</td><td>Menos de la mitad. Si pasa durante dos semanas, recorta la versión normal (6.6)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Un buen resultado a los 14 días no es «hice todo». Es «no reinicié, hice algo casi todos los días y ajusté el plan con lo que aprendí».</p>
+
+        <h3>9.6. Adaptaciones a vidas distintas</h3>
+        <p><span class="tag-added">Añadido</span> El método no cambia, solo cómo aplicas el Paso 1.</p>
+        <ul>
+          <li><strong>Horarios variables o turnos rotativos.</strong> No hay un «día normal». Haz una auditoría por tipo de día (turno de mañana, de tarde, libre) y escribe un mini plan para cada uno, con sus propias anclas. Cada noche eliges el tipo de día del día siguiente.</li>
+          <li><strong>Cuidado de hijos, familiares u otras personas.</strong> Tu espacio real suele estar fragmentado en bloques pequeños. No lo fuerces: pon citas de 10 o 15 minutos ancladas a eventos fijos de la otra persona (cuando se duerme la siesta, cuando empieza su programa favorito) y versiones mínimas de 3 a 5 minutos.</li>
+          <li><strong>Épocas de exámenes o de mucha carga laboral.</strong> Tu peor martes cambia: se parece más a un martes normal de ese periodo. Repite el Paso 1 con los datos de esas semanas y baja todo a mínimos si hace falta.</li>
+          <li><strong>Trabajo desde casa.</strong> Las anclas se debilitan porque faltan los límites naturales (traslados, salida del trabajo). Crea tu propio ritual de cierre («apago el portátil y salgo a la calle diez minutos») y úsalo de ancla.</li>
+          <li><strong>Fines de semana y vacaciones.</strong> Son otro tipo de día. Haz una auditoría aparte; si no, tus anclas de la semana no funcionarán.</li>
+          <li><strong>Si el problema es más profundo.</strong> Si llevas semanas sin energía para nada, durmiendo mal o con el ánimo bajo, es posible que el obstáculo no sea de planificación. Ningún método de organización sustituye una consulta con un médico o un profesional de la salud.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 6: CASO COMPLETO DE MARTA (Sección 10)
+         ====================================================================== -->
+    <section class="tab-section" id="tab-caso-marta" data-tab-id="caso-marta" data-t="Caso Completo: Semana de Marta">
+      <div class="section-header">
+        <span class="section-kicker">Sección 10 · Estudio de caso</span>
+        <h2 class="section-title">10. Un caso completo: la primera semana de Marta</h2>
+      </div>
+
+      <article class="card">
+        <div class="callout">
+          <p style="margin:0;"><span class="tag-added">Ilustración inventada</span> Marta no existe. Sirve para ver todos los pasos funcionando juntos, incluidos los fallos.</p>
+        </div>
+
+        <h3>El punto de partida</h3>
+        <p>Marta trabaja de 9:00 a 17:30 en una oficina a casi una hora de casa. Quiere aprender inglés y hacer algo de ejercicio. Tras dos días de registro, su espacio real es de 120 minutos (sección 4.4), de modo que su máximo planificable es de 60. Su prueba del peor martes le dice que 30 minutos de inglés más 20 de ejercicio no caben en un día muy duro. Por eso define dos versiones.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Elemento</th>
+                <th>Inglés</th>
+                <th>Ejercicio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Acción concreta</strong></td>
+                <td>Completar una lección de vocabulario y escribir cinco frases con las palabras nuevas</td>
+                <td>Tres series de 10 sentadillas, tres de 8 flexiones y 30 segundos de plancha</td>
+              </tr>
+              <tr>
+                <td><strong>Versión normal</strong></td>
+                <td>30 min</td>
+                <td>20 min</td>
+              </tr>
+              <tr>
+                <td><strong>Versión mínima</strong></td>
+                <td>Repasar 10 tarjetas (5 min)</td>
+                <td>5 min de estiramientos</td>
+              </tr>
+              <tr>
+                <td><strong>Cita</strong></td>
+                <td>Cuando termine de recoger la cena (hacia las 20:45), en la mesa del salón</td>
+                <td>Al llegar a casa (hacia las 18:30), en el salón, antes de cocinar</td>
+              </tr>
+              <tr>
+                <td><strong>Activación de la mínima</strong></td>
+                <td>Si a las 21:30 no he empezado</td>
+                <td>Si a las 19:00 no he empezado</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Suma de las dos versiones normales: 50 minutos, por debajo de su máximo de 60.</p>
+
+        <h3>La semana, noche a noche</h3>
+        <ul>
+          <li><strong>Lunes.</strong> Hace inglés y ejercicio normales. En la revisión escribe que todo ha ido bien y deja el cuaderno abierto sobre la mesa.</li>
+          <li><strong>Martes.</strong> Llega con dolor de cabeza. Hace los 5 minutos de estiramientos y el inglés normal. En la revisión anota: «Día malo, la mínima funcionó». No cambia nada.</li>
+          <li><strong>Miércoles.</strong> Su hermana aparece sin avisar a cenar y se queda hasta las 22:00. Marta se sienta un momento en el sofá y se duerme. No hace inglés, ni siquiera las tarjetas. Es su único cero de la semana. En la revisión se pregunta qué la frenó y no se limita a «me falló la fuerza de voluntad»: «La hora estaba bien, pero me senté en el sofá antes de empezar». Su ajuste es concreto: nada de sofá hasta haber hecho al menos la mínima. Y no hay «empiezo de nuevo el lunes».</li>
+          <li><strong>Jueves.</strong> Aplica el ajuste: al terminar de recoger, va directa a la mesa. Hace el inglés normal. El ejercicio queda en mínima porque está cansada. Mientras revisa, recuerda que el viernes sale con compañeros del trabajo, y decide ya mismo: viernes de descanso decidido para el ejercicio y mínima de inglés en el autobús de ida, con tarjetas.</li>
+          <li><strong>Viernes.</strong> Cumple lo decidido. Inglés mínimo en el autobús, ejercicio con una D en el registro.</li>
+          <li><strong>Sábado.</strong> Día distinto: sin traslados ni trabajo. Hace inglés después de desayunar y ejercicio por la tarde, ambos normales.</li>
+          <li><strong>Domingo.</strong> Cansada del fin de semana, hace las dos mínimas.</li>
+        </ul>
+
+        <h3>La revisión semanal</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hábito</th>
+                <th style="text-align:center;">L</th>
+                <th style="text-align:center;">M</th>
+                <th style="text-align:center;">X</th>
+                <th style="text-align:center;">J</th>
+                <th style="text-align:center;">V</th>
+                <th style="text-align:center;">S</th>
+                <th style="text-align:center;">D</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Inglés</strong></td>
+                <td style="text-align:center;">N</td>
+                <td style="text-align:center;">N</td>
+                <td style="text-align:center;">0</td>
+                <td style="text-align:center;">N</td>
+                <td style="text-align:center;">M</td>
+                <td style="text-align:center;">N</td>
+                <td style="text-align:center;">M</td>
+              </tr>
+              <tr>
+                <td><strong>Ejercicio</strong></td>
+                <td style="text-align:center;">N</td>
+                <td style="text-align:center;">M</td>
+                <td style="text-align:center;">N</td>
+                <td style="text-align:center;">M</td>
+                <td style="text-align:center;">D</td>
+                <td style="text-align:center;">N</td>
+                <td style="text-align:center;">M</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Marta cuenta: inglés, 6 días de 7 con algo hecho. Ejercicio, 6 días con cita más un descanso decidido. Reinicios: ninguno. Ajustes escritos: dos (el sofá y el viernes). Mínimas: 5 de 13 sesiones, menos de la mitad. Elige un único cambio para la semana siguiente: los domingos no tiene hora fija de cena y siempre acaba en mínima, así que su cita de inglés de ese día pasará a después del desayuno.</p>
+
+        <h3>Qué observar en el caso</h3>
+        <ol>
+          <li>Marta tuvo un cero y siguió. Ese cero, además, le dio la información más útil de la semana.</li>
+          <li>El fallo del miércoles no era de hora ni de fuerza de voluntad. Era de lugar. Sin la revisión, lo habría vivido como falta de carácter.</li>
+          <li>Un descanso decidido de antemano (la D del viernes) no es lo mismo que un cero.</li>
+          <li>Menos de la mitad de las sesiones fueron mínimas: el plan está bien dimensionado.</li>
+          <li>Marta decide el único cambio para la semana. No rehace todo el plan.</li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 7: 10 CASOS PRÁCTICOS (Sección 11) — PESTAÑA PROPIA OBLIGATORIA
+         ====================================================================== -->
+    <section class="tab-section" id="tab-casos" data-tab-id="casos" data-t="10 Casos Prácticos">
+      <div class="section-header">
+        <span class="section-kicker">Sección 11 · Aplicaciones reales e ilustradas</span>
+        <h2 class="section-title">11. Diez ejemplos prácticos</h2>
+      </div>
+
+      <article class="card">
+        <p>Los cuatro primeros reproducen casos de la fuente. Los ejemplos 5 a 10 son <strong>ilustraciones inventadas</strong> que aplican las mismas reglas a otras situaciones.</p>
+
+        <h3>Ejemplos de la fuente</h3>
+        <div class="callout">
+          <p><span class="tag-source">Fuente</span> <strong>Ejemplo 1. Auditoría de un martes real.</strong> Una persona quiere estudiar seis horas al día. Al escribir su día real descubre que tiene clases o trabajo, pierde una hora en el autobús, llega a casa con la cabeza frita y aún debe comer, ducharse y contestar a su familia. Con el Paso 1 comprueba que esas seis horas no existen y reduce la meta al espacio que sobrevive a su peor martes.</p>
+        </div>
+        <div class="callout">
+          <p><span class="tag-source">Fuente</span> <strong>Ejemplo 2. De «aprender a programar» a una acción.</strong> En lugar de «aprender a programar», que paraliza, aplica el Paso 2 y escribe: «ver una lección, tomar notas y resolver tres ejercicios». Cualquiera que lea esa nota sabe qué hacer en los próximos cinco minutos.</p>
+        </div>
+        <div class="callout">
+          <p><span class="tag-source">Fuente</span> <strong>Ejemplo 3. Versión normal y mínima en estudio y lectura.</strong> Para no llegar destruido a las 22:00 y no hacer nada, aplica el Paso 3. Estudiar: normal de 2 horas, mínima de 10 minutos. Leer: normal de 20 páginas, mínima de una página. En los días malos cumple el mínimo y mantiene viva la cadena.</p>
+        </div>
+        <div class="callout">
+          <p style="margin:0;"><span class="tag-source">Fuente</span> <strong>Ejemplo 4. Cita anclada y ajuste nocturno.</strong> En lugar de «mañana estudio», aplica el Paso 4: «mañana a las 19:00, después de cenar, voy a estudiar matemáticas en mi escritorio durante 30 minutos». En la revisión del Paso 5 descubre que la cena siempre se alarga y no llega a las 19:00. En lugar de abandonar hasta el lunes, mueve la cita a las 20:00.</p>
+        </div>
+
+        <h3>Ilustraciones</h3>
+        <div class="callout">
+          <p><span class="tag-added">Ilustración</span> <strong>Ejemplo 5. Escribir un trabajo largo (informe, TFG, novela).</strong> <em>Situación:</em> «escribir el trabajo» lleva meses en la lista. <em>Cómo se aplica:</em> Paso 2 con troceo (5.5): esta semana, la acción es «abrir el documento y escribir el esquema de tres apartados». Paso 3: normal, 45 minutos; mínima, escribir cinco líneas. Paso 4: después de desayunar, en la mesa de la cocina. <em>Resultado:</em> cada semana avanza un trozo de tamaño humano.</p>
+        </div>
+        <div class="callout">
+          <p><span class="tag-added">Ilustración</span> <strong>Ejemplo 6. Preparar un examen.</strong> <em>Situación:</em> «estudiar» sin más. <em>Cómo se aplica:</em> acción de la fuente, «hacer 10 ejercicios del capítulo cuatro», con cita al llegar a casa, en el escritorio, 40 minutos. Mínima: hacer 2 ejercicios. <em>Resultado:</em> en una semana de agotamiento no hay ceros, y el capítulo avanza.</p>
+        </div>
+        <div class="callout">
+          <p><span class="tag-added">Ilustración</span> <strong>Ejemplo 7. Retomar el ejercicio.</strong> <em>Situación:</em> plan de entrenar a las 5:00 con un trabajo de jornada completa. <em>Cómo se aplica:</em> el Paso 1 muestra que ese hueco no existe. Se pasa a la tarde: al llegar a casa, en el salón, 25 minutos. Normal: la rutina completa. Mínima: cinco minutos de estiramientos o una sola serie. <em>Resultado:</em> un plan que cabe en el día.</p>
+        </div>
+        <div class="callout">
+          <p><span class="tag-added">Ilustración</span> <strong>Ejemplo 8. Practicar un instrumento con poco tiempo.</strong> <em>Situación:</em> prometerse una hora diaria. <em>Cómo se aplica:</em> el Paso 1 revela solo 20 minutos libres tras la cena. Acción: «practicar un pasaje de ocho compases, despacio, durante 15 minutos, en la habitación». Mínima: tocar ese pasaje tres veces. <em>Resultado:</em> progreso pequeño pero constante.</p>
+        </div>
+        <div class="callout">
+          <p><span class="tag-added">Ilustración</span> <strong>Ejemplo 9. Trabajar y atender responsabilidades familiares.</strong> <em>Situación:</em> la tarde se llena de tareas del hogar y mensajes. <em>Cómo se aplica:</em> tras la auditoría, reserva un único bloque pequeño antes de dormir: 15 minutos de lectura en la cama, justo después de lavarse los dientes. Mínima: una página. <em>Resultado:</em> el hábito sobrevive a un día lleno porque no compite con nada.</p>
+        </div>
+        <div class="callout">
+          <p style="margin:0;"><span class="tag-added">Ilustración</span> <strong>Ejemplo 10. Recuperarse tras enfermar o un examen sorpresa.</strong> <em>Situación:</em> el miércoles un imprevisto rompe la semana. <em>Cómo se aplica:</em> en lugar de «ya la arruiné, empiezo el lunes», el jueves por la noche hace las tres preguntas: qué cumplió, qué lo frenó (la enfermedad, el examen) y qué cambia. Decide que el viernes y el sábado hará solo mínimas. <em>Resultado:</em> el domingo retoma las versiones normales sin haber perdido la semana.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 8: 10 PROYECTOS (Sección 13) — PESTAÑA PROPIA OBLIGATORIA
+         ====================================================================== -->
+    <section class="tab-section" id="tab-proyectos" data-tab-id="proyectos" data-t="10 Proyectos">
+      <div class="section-header">
+        <span class="section-kicker">Sección 13 · Práctica guiada</span>
+        <h2 class="section-title">13. Diez proyectos para practicar</h2>
+      </div>
+
+      <article class="card">
+        <p>Están ordenados para que cada uno prepare el siguiente. Hazlos en orden y cada uno en tu libreta. Los tiempos son orientativos. Marca los que vayas completando:</p>
+
+        <div id="projectsChecklist">
+          <label class="check-item" data-check-id="proj-1">
+            <input type="checkbox">
+            <span><strong>Proyecto 1. Registro de tu día real (2 días).</strong> Anota durante dos días laborables, con la hora, cada cambio de actividad (despertar, traslados, trabajo, comidas, aseo, móvil). No cambies nada.<br><em>Lo tienes cuando:</em> tienes dos páginas con horas reales y puedes sumar tus minutos por categoría.</span>
+          </label>
+          <label class="check-item" data-check-id="proj-2">
+            <input type="checkbox">
+            <span><strong>Proyecto 2. Espacio real y máximo planificable (20 min).</strong> Con el registro, completa la tabla de minutos del Paso 1, calcula tu espacio real y apunta su mitad.<br><em>Lo tienes cuando:</em> sabes cuántos minutos libres tienes en un día normal y cuántos puedes comprometer.</span>
+          </label>
+          <label class="check-item" data-check-id="proj-3">
+            <input type="checkbox">
+            <span><strong>Proyecto 3. Traducir cinco pendientes (20 min).</strong> Toma cinco metas vagas que llevas meses posponiendo y reescríbelas con la fórmula del Paso 2.<br><em>Lo tienes cuando:</em> las cinco pasan la prueba de lectura externa y la comprobación de cuatro puntos.</span>
+          </label>
+          <label class="check-item" data-check-id="proj-4">
+            <input type="checkbox">
+            <span><strong>Proyecto 4. Catálogo de versiones mínimas (20 min).</strong> Elige tres hábitos importantes y escribe para cada uno la versión normal, la mínima y su regla de activación.<br><em>Lo tienes cuando:</em> cada mínima dura diez minutos o menos, no requiere preparación y la harías a las 23:00 tras el peor martes.</span>
+          </label>
+          <label class="check-item" data-check-id="proj-5">
+            <input type="checkbox">
+            <span><strong>Proyecto 5. Mapa de anclas (20 min).</strong> Identifica tres rutinas que ocurren cada día sin falta (desayuno, llegada a casa, cena) y asigna a cada una una cita completa con hora, lugar, tarea y duración.<br><em>Lo tienes cuando:</em> cada cita responde a las cinco preguntas (cuándo, después de qué, qué, dónde, cuánto).</span>
+          </label>
+          <label class="check-item" data-check-id="proj-6">
+            <input type="checkbox">
+            <span><strong>Proyecto 6. Bitácora de siete noches (5 min por noche).</strong> Durante siete noches seguidas, responde por escrito las tres preguntas de la revisión.<br><em>Lo tienes cuando:</em> tienes siete notas y al menos dos ajustes basados en datos reales.</span>
+          </label>
+          <label class="check-item" data-check-id="proj-7">
+            <input type="checkbox">
+            <span><strong>Proyecto 7. Reto de siete días sin hacer cero.</strong> Aplica la regla de la versión mínima durante una semana. Tu único objetivo es registrar siete días sin ningún cero (un descanso decidido de antemano no cuenta como cero).<br><em>Lo tienes cuando:</em> el registro muestra N, M o D en los siete días.</span>
+          </label>
+          <label class="check-item" data-check-id="proj-8">
+            <input type="checkbox">
+            <span><strong>Proyecto 8. Rescate de un plan abandonado (30 min).</strong> Busca una libreta antigua con un plan perfecto que dejaste. Aplica a cada punto la prueba del peor martes y recórtalo hasta que sea ejecutable mañana.<br><em>Lo tienes cuando:</em> el plan resultante ocupa menos de la mitad de tu espacio real y cada punto es una cita completa.</span>
+          </label>
+          <label class="check-item" data-check-id="proj-9">
+            <input type="checkbox">
+            <span><strong>Proyecto 9. Semana de emergencia (7 días).</strong> Simula o atraviesa una semana con sobrecarga (trabajo, exámenes, familia) usando solo versiones mínimas, y registra en la revisión cómo evitas reiniciar.<br><em>Lo tienes cuando:</em> terminas la semana sin un solo reinicio y con al menos un ajuste escrito.</span>
+          </label>
+          <label class="check-item" data-check-id="proj-10">
+            <input type="checkbox">
+            <span><strong>Proyecto 10. Sistema completo y balance de 14 días.</strong> Reúne los cinco pasos en una hoja semanal (9.1), síguela catorce días con el calendario de 9.4 y haz el balance con los cuatro indicadores de 9.5.<br><em>Lo tienes cuando:</em> puedes decir, con tus propios números, qué parte del sistema funciona, qué ajustaste y qué vas a cambiar.</span>
+          </label>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 9: PROMPTS Y PLANTILLAS COPIABLES — PESTAÑA PROPIA OBLIGATORIA
+         ====================================================================== -->
+    <section class="tab-section" id="tab-prompts" data-tab-id="prompts" data-t="PROMPTS">
+      <div class="section-header">
+        <span class="section-kicker">Biblioteca centralizada</span>
+        <h2 class="section-title">PROMPTS y Plantillas Reutilizables del Tutorial</h2>
+      </div>
+
+      <article class="card">
+        <p>Esta sección reúne <strong>todas las fórmulas, reglas de activación, plantillas de cita y hojas de trabajo</strong> presentes en el tutorial, junto con una breve descripción de dónde y cómo se emplea cada una.</p>
+
+        <h3>1. Fórmula de Cálculo del Espacio Real</h3>
+        <p><strong>Dónde se emplea:</strong> Sección 4.3 (Paso 1) y Hoja de Trabajo Semanal (Sección 9.1). Se usa para restar todas las obligaciones y necesidades a los 1.440 minutos del día.</p>
+        <div class="copy-block">
+          <div class="copy-block-header">
+            <span>Fórmula Paso 1 · Espacio Real</span>
+            <button type="button" class="btn btn-sm btn-copy-action" data-copy-target="promptPool1">📋 Copiar</button>
+          </div>
+          <pre id="promptPool1">Espacio real = 1.440 − sueño − traslados − obligaciones fijas
+               − necesidades básicas − imprevistos habituales</pre>
+        </div>
+
+        <h3>2. Prueba de Fuego del Peor Martes</h3>
+        <p><strong>Dónde se emplea:</strong> Sección 4.6 (Paso 1) y Proyecto 8. Actúa como filtro obligatorio antes de comprometer cualquier hábito nuevo en la semana.</p>
+        <div class="copy-block">
+          <div class="copy-block-header">
+            <span>Pregunta Filtro · Paso 1</span>
+            <button type="button" class="btn btn-sm btn-copy-action" data-copy-target="promptPool2">📋 Copiar</button>
+          </div>
+          <pre id="promptPool2">«¿Podría cumplir esto en mi peor martes?»</pre>
+        </div>
+
+        <h3>3. Prueba de Lectura Externa (Claridad de Acción)</h3>
+        <p><strong>Dónde se emplea:</strong> Sección 5.7 (Paso 2) y Proyecto 3. Se aplica sobre cualquier tarea de la lista de pendientes para comprobar que no es un deseo ambiguo.</p>
+        <div class="copy-block">
+          <div class="copy-block-header">
+            <span>Comprobación de 4 Puntos · Paso 2</span>
+            <button type="button" class="btn btn-sm btn-copy-action" data-copy-target="promptPool3">📋 Copiar</button>
+          </div>
+          <pre id="promptPool3">«Si otra persona leyera mi nota, ¿sabría exactamente qué hacer?»
+1. ¿Empieza con un verbo físico y observable?
+2. ¿Nombra el recurso exacto?
+3. ¿Tiene una cantidad que marque el final?
+4. ¿Podría empezarla ahora mismo, sin buscar nada ni preguntar nada?</pre>
+        </div>
+
+        <h3>4. Regla de Activación de la Versión Mínima</h3>
+        <p><strong>Dónde se emplea:</strong> Sección 6.5 (Paso 3), Caso de Marta (Sección 10) y Hoja Semanal (Sección 9.1). Evita negociar contigo mismo cuando llegas cansado por la noche.</p>
+        <div class="copy-block">
+          <div class="copy-block-header">
+            <span>Disparador de Red de Seguridad · Paso 3</span>
+            <button type="button" class="btn btn-sm btn-copy-action" data-copy-target="promptPool4">📋 Copiar</button>
+          </div>
+          <pre id="promptPool4">«Si a las 21:30 todavía no he empezado la versión normal, hago la mínima y ya.»</pre>
+        </div>
+
+        <h3>5. Plantilla de Cita Contigo Mismo (Intención de Implementación)</h3>
+        <p><strong>Dónde se emplea:</strong> Sección 7.2 (Paso 4), Hoja Semanal (9.1) y Proyecto 5. Convierte un deseo sin hora en un compromiso anclado a una rutina diaria.</p>
+        <div class="copy-block">
+          <div class="copy-block-header">
+            <span>Estructura de Cita · Paso 4</span>
+            <button type="button" class="btn btn-sm btn-copy-action" data-copy-target="promptPool5">📋 Copiar</button>
+          </div>
+          <pre id="promptPool5">Cuando [ancla] (hacia las [hora]), voy a [acción concreta del Paso 2]
+en [lugar] durante [duración].
+Si es un día malo: [versión mínima del Paso 3].</pre>
+        </div>
+
+        <h3>6. Plantilla de Revisión Nocturna (5 Minutos)</h3>
+        <p><strong>Dónde se emplea:</strong> Secciones 8.2 y 9.2 (Paso 5), Plan de 14 días (9.4) y Proyecto 6. Se rellena cada noche antes de dormir para ajustar el plan sin reiniciar.</p>
+        <div class="copy-block">
+          <div class="copy-block-header">
+            <span>Protocolo Nocturno · Paso 5</span>
+            <button type="button" class="btn btn-sm btn-copy-action" data-copy-target="promptPool6">📋 Copiar</button>
+          </div>
+          <pre id="promptPool6">Fecha: ______
+¿Qué cumplí hoy? (incluye las mínimas) ______________________
+¿Qué me frenó? ______________________________________________
+¿Qué voy a cambiar mañana? __________________________________
+Dejo preparado para mañana: _________________________________</pre>
+        </div>
+
+        <h3>7. Hoja de Trabajo Semanal Completa</h3>
+        <p><strong>Dónde se emplea:</strong> Sección 9.1 y Proyecto 10. Integra los cinco pasos en una sola página de libreta con registro diario (N, M, 0, D) y ajuste semanal único.</p>
+        <div class="copy-block">
+          <div class="copy-block-header">
+            <span>Sistema Integrado · Sección 9.1</span>
+            <button type="button" class="btn btn-sm btn-copy-action" data-copy-target="promptPool7">📋 Copiar</button>
+          </div>
+          <pre id="promptPool7">HOJA SEMANAL  ·  semana del ____ al ____
+
+1. MI ESPACIO REAL (día normal, en minutos)
+   Total del día ............................ 1.440
+   − Dormir ................................. ____
+   − Traslados .............................. ____
+   − Obligaciones fijas (trabajo, clases) ... ____
+   − Necesidades básicas y casa ............. ____
+   − Imprevistos habituales ................. ____
+   = ESPACIO REAL ........................... ____
+   MÁXIMO PLANIFICABLE (la mitad) ........... ____
+
+2. MIS HÁBITOS (uno o dos)
+   Hábito: ______________________________
+   Acción concreta: _____________________________________
+   Versión normal: ______________   Versión mínima: ______________
+   Activación de la mínima: «Si a las ____ no he empezado, hago la mínima.»
+   Cita: Cuando [ancla] (hacia las ____), en [lugar], durante ____ min.
+
+3. REGISTRO
+   N = versión normal · M = versión mínima · 0 = nada · D = descanso decidido
+              L    M    X    J    V    S    D
+   Hábito 1
+   Hábito 2
+
+4. UN SOLO CAMBIO PARA LA SEMANA QUE VIENE: __________________</pre>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 10: 33 PREGUNTAS (Q&A) — ANTES DE ERRORES, DEFAULT PLEGADAS
+         ====================================================================== -->
+    <section class="tab-section" id="tab-qa" data-tab-id="qa" data-t="33 Preguntas (Q&A)">
+      <div class="section-header">
+        <span class="section-kicker">Sección 15 · Autoevaluación progresiva</span>
+        <h2 class="section-title">33 Preguntas (Q&A) por Nivel de Dificultad</h2>
+      </div>
+
+      <article class="card">
+        <p>Tapa la respuesta, contesta por escrito y compara después. Las preguntas van de menos a más difícil: <strong>Nivel 1: Básico (1–11)</strong>, <strong>Nivel 2: Avanzado (12–22)</strong> y <strong>Nivel 3: PRO (23–33)</strong>. Si fallas una, vuelve al paso que trata ese tema y repítela al día siguiente.</p>
+
+        <div class="qa-controls">
+          <button type="button" class="btn btn-primary btn-sm" id="btnExpandAllQA">+ Desplegar todas respuestas</button>
+          <button type="button" class="btn btn-sm" id="btnCollapseAllQA">- Plegar todas las respuestas</button>
+        </div>
+
+        <!-- Contenedor donde se renderizan dinámicamente las 33 preguntas exactas del documento -->
+        <div id="qaContainer"></div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 11: ERRORES, BUENAS PRÁCTICAS Y LÍMITES (Sección 12)
+         ====================================================================== -->
+    <section class="tab-section" id="tab-errores" data-tab-id="errores" data-t="ERRORES y Buenas Prácticas">
+      <div class="section-header">
+        <span class="section-kicker">Sección 12 · Diagnóstico y prevención</span>
+        <h2 class="section-title">12. Buenas prácticas, problemas frecuentes, errores y límites</h2>
+      </div>
+
+      <article class="card">
+        <h3>12.1. Buenas prácticas</h3>
+        <ol>
+          <li><strong>Diseña pensando en tu peor martes.</strong> Nunca calibres la semana con la energía que sientes el domingo por la noche.</li>
+          <li><strong>Redacta las tareas para que las entienda un tercero.</strong> Cualquiera que lea tu libreta debería saber qué acción física hacer en los primeros cinco minutos.</li>
+          <li><strong>Respeta la versión mínima.</strong> Cumplir diez minutos o una página en un día terrible merece el mismo respeto que una sesión larga, porque es lo que mantiene vivo el hábito.</li>
+          <li><strong>Ancla cada tarea a una rutina sólida.</strong> Desayuno, llegada a casa y cena son disparadores mucho más fiables que la fuerza de voluntad.</li>
+          <li><strong>Haz innegociable la revisión nocturna.</strong> Es lo que convierte un error en aprendizaje.</li>
+          <li><strong>Empieza con uno o dos hábitos.</strong> <span class="tag-added">Añadido</span> Añade el siguiente solo cuando el primero lleve una semana sosteniéndose.</li>
+          <li><strong>Deja el material preparado la noche anterior.</strong> <span class="tag-added">Añadido</span> Cada fricción que quitas hoy es una decisión menos mañana.</li>
+          <li><strong>Cambia una sola cosa por revisión.</strong> <span class="tag-added">Añadido</span> Si cambias cinco, no sabrás cuál funcionó.</li>
+        </ol>
+
+        <h3>12.2. Problemas frecuentes</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Problema observado</th>
+                <th>Diagnóstico según el método</th>
+                <th>Solución</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Llego cansado y no hago nada</td><td>El plan solo tiene opción «todo o nada»</td><td>Define una versión mínima (10 minutos o una página) y su regla de activación</td></tr>
+              <tr><td>Me siento en el escritorio y termino distraído</td><td>La tarea es un deseo vago</td><td>Reescríbela con libro, capítulo y número exacto de ejercicios</td></tr>
+              <tr><td>Nunca cumplo a la hora planeada</td><td>La hora choca con algo que se alarga</td><td>Usa la revisión nocturna para moverla a una hora realista</td></tr>
+              <tr><td>Fallé el miércoles y quiero reiniciar el lunes</td><td>Estás en la trampa del reinicio semanal</td><td>Haz hoy las tres preguntas nocturnas y sigue mañana sin empezar de cero</td></tr>
+              <tr><td>El plan me pide horas que no tengo</td><td>Diseñaste para la persona imaginaria</td><td>Repite la auditoría del día normal y recorta al espacio real</td></tr>
+              <tr><td>Hago casi siempre la mínima <span class="tag-added">Añadido</span></td><td>La versión normal es demasiado grande</td><td>Recalcula el espacio real y reduce la normal (6.6)</td></tr>
+              <tr><td>Me olvido de la cita <span class="tag-added">Añadido</span></td><td>El ancla es débil o imprecisa</td><td>Cambia a una ancla que ocurra todos los días y deja el material a la vista</td></tr>
+              <tr><td>Dejo de hacer la revisión nocturna <span class="tag-added">Añadido</span></td><td>Es demasiado larga o no tiene ancla</td><td>Redúcela a una línea por pregunta y engánchala a lavarte los dientes</td></tr>
+              <tr><td>Mi vida cambia cada semana <span class="tag-added">Añadido</span></td><td>Un solo «día normal» no existe</td><td>Auditoría por tipo de día (9.6)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>12.3. Errores comunes que destruyen la continuidad</h3>
+        <ol>
+          <li><strong>Planificar seis o siete metas gigantes a la vez.</strong> Madrugar a las 5, hacer ejercicio, leer 20 páginas, estudiar 4 horas y aprender tres habilidades condena el plan desde el lunes.</li>
+          <li><strong>Dejar pendientes escritos como deseos.</strong> «Ser más productivo» o «estudiar inglés» sin definir los primeros cinco minutos.</li>
+          <li><strong>Decir «mañana estudio».</strong> Dejar la tarea sin hora, lugar, duración ni rutina de anclaje.</li>
+          <li><strong>Castigarse por fallar un día.</strong> Creer que el problema es falta de disciplina, en vez de revisar si el diseño era irreal.</li>
+          <li><strong>Usar la revisión como juicio.</strong> <span class="tag-added">Añadido</span> Escribir «soy un desastre» en lugar de «me quedé dormido en el sofá».</li>
+          <li><strong>Dejar la mínima para cualquier día.</strong> <span class="tag-added">Añadido</span> Es para los días malos; si abusas de ella, el plan es demasiado grande.</li>
+        </ol>
+
+        <h3>12.4. Límites y expectativas</h3>
+        <ol>
+          <li><strong>No garantiza días perfectos.</strong> Asume desde el principio que habrá enfermedades, exámenes sorpresa y cansancio. El objetivo no es la perfección, sino que el plan sobreviva.</li>
+          <li><strong>Requiere revisión constante.</strong> No es un sistema automático. Si dejas de hacer los cinco minutos nocturnos, el plan se desconecta de tu vida real.</li>
+          <li><strong>No crea tiempo donde no existe.</strong> Si tus obligaciones y traslados ocupan casi todo el día, el método te obligará a aceptar bloques pequeños.</li>
+          <li><strong>No depende de tecnología.</strong> No hay riesgos técnicos, pero toda la responsabilidad de registrar y revisar recae en ti y en tu libreta.</li>
+          <li><strong>No está probado como paquete.</strong> <span class="tag-added">Añadido</span> Que yo sepa, nadie ha evaluado estos cinco pasos juntos tal como los presenta el vídeo. Las piezas sueltas (medir el tiempo en vez de adivinarlo, decidir cuándo y dónde, no abandonar tras un fallo aislado) sí tienen respaldo (sección 2.3). Pruébalo catorce días y comprueba tus propios datos.</li>
+          <li><strong>No es un tratamiento.</strong> <span class="tag-added">Añadido</span> Si tienes un diagnóstico que afecta a la atención, la energía o el ánimo, o sospechas que lo hay, consulta con tu profesional de salud cómo adaptarlo. Esta guía es organización personal, no terapia.</li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 12: GLOSARIO (Sección 14) — PESTAÑA PROPIA OBLIGATORIA
+         ====================================================================== -->
+    <section class="tab-section" id="tab-glosario" data-tab-id="glosario" data-t="Glosario">
+      <div class="section-header">
+        <span class="section-kicker">Sección 14 · Vocabulario del método</span>
+        <h2 class="section-title">14. Glosario de términos clave</h2>
+      </div>
+
+      <article class="card">
+        <dl style="margin:0;">
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Acción concreta</dt>
+          <dd style="margin:4px 0 12px 0;">Instrucción específica que indica qué hacer físicamente en los próximos cinco minutos, con recurso y cantidad, de modo que otra persona la entienda sin preguntar.</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Ancla</dt>
+          <dd style="margin:4px 0 12px 0;">Rutina que ocurre todos los días y a la que se engancha una tarea nueva (desayunar, llegar a casa, cenar).</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Anclaje a rutinas</dt>
+          <dd style="margin:4px 0 12px 0;">Técnica de programar una tarea nueva justo después de una actividad que ya ocurre cada día.</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Cero</dt>
+          <dd style="margin:4px 0 12px 0;">Día en el que no se hizo ni la versión mínima ni se había decidido un descanso. Es lo que el Paso 3 intenta evitar.</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Cita contigo mismo</dt>
+          <dd style="margin:4px 0 12px 0;">Tarea a la que se ha asignado hora, lugar, actividad y duración, de modo que deja de ser un deseo.</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Colchón <span class="tag-added">Añadido</span></dt>
+          <dd style="margin:4px 0 12px 0;">Margen que se deja sin planificar dentro del espacio real, por defecto la mitad.</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Descanso decidido <span class="tag-added">Añadido</span></dt>
+          <dd style="margin:4px 0 12px 0;">Día en el que decides de antemano no hacer un hábito. Es parte del plan, no un fallo (se anota con D).</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Deseo o meta vaga</dt>
+          <dd style="margin:4px 0 12px 0;">Enunciado amplio («aprender inglés», «ser más productivo») que no indica el primer paso ejecutable y provoca parálisis.</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Espacio real</dt>
+          <dd style="margin:4px 0 12px 0;">Tiempo libre verdadero en un día normal tras restar sueño, traslados, obligaciones, necesidades básicas e imprevistos habituales.</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Intención de implementación <span class="tag-added">Añadido</span></dt>
+          <dd style="margin:4px 0 12px 0;">Plan del tipo «cuando ocurra X, haré Y». Es la forma que tienen la cita del Paso 4 y la regla de activación del Paso 3.</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Mentalidad todo o nada</dt>
+          <dd style="margin:4px 0 12px 0;">Enfoque rígido en el que, si no puedes cumplir la sesión completa, no haces nada.</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Persona imaginaria</dt>
+          <dd style="margin:4px 0 12px 0;">Versión idealizada de uno mismo para la que se diseñan los planes tradicionales: alguien que nunca se cansa, no tiene días malos ni distracciones.</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Plan vivo</dt>
+          <dd style="margin:4px 0 12px 0;">Plan que se mantiene toda la semana porque se ajusta cada noche con información real.</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Prueba del peor martes</dt>
+          <dd style="margin:4px 0 12px 0;">Pregunta filtro del Paso 1: «¿Podría cumplir esto en mi peor martes?».</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Prueba de lectura externa</dt>
+          <dd style="margin:4px 0 12px 0;">Pregunta del Paso 2: «Si otra persona leyera mi nota, ¿sabría exactamente qué hacer?».</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Registro real <span class="tag-added">Añadido</span></dt>
+          <dd style="margin:4px 0 12px 0;">Anotación de tu día mientras ocurre, con horas, para calcular el espacio real con datos y no con recuerdos.</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Revisión nocturna</dt>
+          <dd style="margin:4px 0 12px 0;">Hábito de cinco minutos antes de dormir para responder qué cumpliste, qué te frenó y qué cambiarás mañana.</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Revisión semanal <span class="tag-added">Añadido</span></dt>
+          <dd style="margin:4px 0 12px 0;">Revisión opcional de diez minutos en la que cuentas los días con algo hecho y eliges un único cambio.</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Trampa del próximo lunes</dt>
+          <dd style="margin:4px 0 12px 0;">Ciclo de abandonar el plan tras un fallo entre semana para empezar de cero el lunes con un plan aún más ambicioso.</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Versión mínima</dt>
+          <dd style="margin:4px 0 12px 0;">Nivel reducido de un hábito (10 minutos o una página) diseñado para cumplirse en los peores días y evitar el cero.</dd>
+
+          <dt style="font-weight:700;color:var(--accent);margin-top:10px;">Versión normal</dt>
+          <dd style="margin:4px 0 0 0;">Nivel estándar de un hábito, pensado para días con tiempo y energía.</dd>
+        </dl>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 13: FUENTES Y REFERENCIAS (Sección 16) — PESTAÑA PROPIA OBLIGATORIA
+         ====================================================================== -->
+    <section class="tab-section" id="tab-fuentes" data-tab-id="fuentes" data-t="FUENTES">
+      <div class="section-header">
+        <span class="section-kicker">Sección 16 · Documentación y trazabilidad</span>
+        <h2 class="section-title">16. Fuentes y referencias</h2>
+      </div>
+
+      <article class="card">
+        <h3>16.1. Fuente principal del método</h3>
+        <p><strong>Vídeo:</strong> <em>El Método de Planificación que Realmente Funciona en la Vida Real</em>, canal Efecto Disciplina (YouTube).</p>
+        <p>De aquí salen los cinco pasos, las reglas, la plantilla de la cita y los ejemplos 1 a 4.</p>
+
+        <div class="url-card">
+          <div style="font-weight:700;color:var(--accent);">URL registrada en el cuaderno de trabajo:</div>
+          <div class="url-raw" id="urlYoutubeSrc">https://youtube.com/watch?v=tDPu7nWJvJw&is=tx0WLq8bxOWykylI</div>
+          <div class="url-actions">
+            <a href="https://youtube.com/watch?v=tDPu7nWJvJw&is=tx0WLq8bxOWykylI" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">🔗 Abrir enlace en nueva ventana</a>
+            <button type="button" class="btn btn-sm btn-copy-action" data-copy-target="urlYoutubeSrc">📋 Copiar URL</button>
+          </div>
+        </div>
+
+        <h3>16.2. Investigación citada en los bloques «Añadido»</h3>
+        <p>Los datos de estos cuatro trabajos los comprobé al preparar esta versión en páginas de los propios editores o de resúmenes académicos. Las cifras del estudio de Buehler et al. proceden de resúmenes secundarios del artículo; si vas a citarlas, consulta el original.</p>
+
+        <ol>
+          <li>
+            <strong>Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W. y Wardle, J. (2010).</strong> <em>How are habits formed: Modelling habit formation in the real world.</em> European Journal of Social Psychology, 40, 998–1009.
+            <div class="url-card">
+              <div class="url-raw" id="urlDoi1">https://doi.org/10.1002/ejsp.674</div>
+              <div class="url-actions">
+                <a href="https://doi.org/10.1002/ejsp.674" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">🔗 Abrir enlace en nueva ventana</a>
+                <button type="button" class="btn btn-sm btn-copy-action" data-copy-target="urlDoi1">📋 Copiar URL</button>
+              </div>
+            </div>
+            <p><em>Qué aporta aquí:</em> 96 voluntarios, 84 días; el tiempo medio hasta la máxima automaticidad fue de 66 días (de 18 a 254); fallar una oportunidad suelta no afectó de forma importante; la irregularidad fuerte sí.</p>
+          </li>
+
+          <li>
+            <strong>Buehler, R., Griffin, D. y Ross, M. (1994).</strong> <em>Exploring the «planning fallacy»: Why people underestimate their task completion times.</em> Journal of Personality and Social Psychology, 67(3), 366–381.
+            <p><em>Qué aporta aquí:</em> 37 estudiantes previeron 33,9 días de media y tardaron 55,5; alrededor del 30 % terminó en el plazo previsto.</p>
+          </li>
+
+          <li>
+            <strong>Gollwitzer, P. M. y Sheeran, P. (2006).</strong> <em>Implementation intentions and goal achievement: A meta-analysis of effects and processes.</em> Advances in Experimental Social Psychology, 38, 69–119.
+            <div class="url-card">
+              <div class="url-raw" id="urlDoi3">https://doi.org/10.1016/S0065-2601(06)38002-1</div>
+              <div class="url-actions">
+                <a href="https://doi.org/10.1016/S0065-2601(06)38002-1" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">🔗 Abrir enlace en nueva ventana</a>
+                <button type="button" class="btn btn-sm btn-copy-action" data-copy-target="urlDoi3">📋 Copiar URL</button>
+              </div>
+            </div>
+            <p><em>Qué aporta aquí:</em> metaanálisis de 94 pruebas independientes; efecto de tamaño medio a grande (d = 0,65) sobre el logro de metas.</p>
+          </li>
+
+          <li>
+            <strong>Dai, H., Milkman, K. L. y Riis, J. (2014).</strong> <em>The fresh start effect: Temporal landmarks motivate aspirational behavior.</em> Management Science, 60(10), 2563–2582.
+            <div class="url-card">
+              <div class="url-raw" id="urlDoi4">https://doi.org/10.1287/mnsc.2014.1901</div>
+              <div class="url-actions">
+                <a href="https://doi.org/10.1287/mnsc.2014.1901" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">🔗 Abrir enlace en nueva ventana</a>
+                <button type="button" class="btn btn-sm btn-copy-action" data-copy-target="urlDoi4">📋 Copiar URL</button>
+              </div>
+            </div>
+            <p><em>Qué aporta aquí:</em> tres estudios con datos de archivo (búsquedas de «dieta», visitas al gimnasio y compromisos con metas) que aumentan después de fechas de «nuevo comienzo».</p>
+          </li>
+        </ol>
+
+        <p>El término «falacia de la planificación» se atribuye a Kahneman y Tversky (1979). No he consultado ese texto directamente.</p>
+
+        <h3>16.3. Lecturas complementarias</h3>
+        <p>No las he usado como prueba de nada; tratan ideas parecidas con otro enfoque.</p>
+        <ul>
+          <li>Fogg, B. J. (2019). <em>Tiny Habits: The Small Changes That Change Everything.</em></li>
+          <li>Clear, J. (2018). <em>Atomic Habits.</em></li>
+        </ul>
+
+        <h3>16.4. Qué es del vídeo y qué es añadido</h3>
+        <p><strong>Del vídeo:</strong> los cinco pasos, la pregunta del peor martes, la regla de los cinco minutos, la versión normal y mínima, la cita con cinco elementos, las tres preguntas nocturnas, los ejemplos 1 a 4.</p>
+        <p style="margin-bottom:0;"><strong>Añadido para esta versión:</strong> el registro del día real, la regla del colchón, los criterios de una buena versión mínima, la regla de activación, la regla de los dos intentos, la revisión semanal, la ventana de rescate, las hojas de trabajo, el plan de 14 días, los indicadores, las adaptaciones, el caso de Marta, los ejemplos 5 a 10, los proyectos con criterios, las preguntas 11, 15, 22, 29 y 32, los fragmentos marcados como añadido dentro de otras respuestas y las referencias de investigación.</p>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 14: CRÉDITOS (ORDEN OBLIGATORIO SEGÚN PROMPT MAESTRO V3)
+         ====================================================================== -->
+    <section class="tab-section" id="tab-creditos" data-tab-id="creditos" data-t="CRÉDITOS">
+      <div class="section-header">
+        <span class="section-kicker">Autoría y trazabilidad técnica</span>
+        <h2 class="section-title">CRÉDITOS</h2>
+      </div>
+
+      <article class="card" style="text-align:center;">
+        <!-- 2. SVG animado compartido con INICIO (instancia 2 desde la misma plantilla) -->
+        <div class="svg-stage" id="svg-host-creditos" role="img" aria-label="Ilustración animada compartida con Inicio: ecosistema visual de planificación realista en cinco pasos"></div>
+        <div class="svg-controls">
+          <button type="button" class="btn btn-sm" data-toggle-svg>⏸️ Pausar / Reanudar animación</button>
+        </div>
+
+        <!-- 3. Breve descripción de la ilustración -->
+        <p style="color:var(--text-muted);font-size:0.9rem;max-width:560px;margin:12px auto 20px;">
+          <em>Descripción de la ilustración:</em> El cronómetro orbital de 1.440 minutos representa el tiempo real frente al ideal; el escudo central protege el miércoles mediante anclas de rutina y un ciclo de revisión nocturna continua de cinco minutos.
+        </p>
+
+        <!-- 4. Nombre del autor (elemento visual más destacado) -->
+        <div style="font-size:clamp(1.8rem, 6vw, 2.75rem);font-weight:900;color:var(--accent);letter-spacing:-0.02em;line-height:1.15;margin:10px 0 6px;">
+          Rubén Sbarsky
+        </div>
+
+        <!-- 5. Texto «Autor del tutorial» -->
+        <div style="font-size:1.15rem;font-weight:700;color:var(--text-main);margin-bottom:18px;">
+          Autor del tutorial
+        </div>
+
+        <!-- 6. Información adicional pertinente y 7. Número de versión + Fecha/Hora fija -->
+        <div class="callout" style="text-align:left;max-width:640px;margin:0 auto;">
+          <p><strong>Versión del entregable:</strong> <code>tutorial_planificacion_realista_V001.html</code> (Versión 1.0 · V001)</p>
+          <p><strong>Fecha y hora de creación (fija):</strong> 06/12/2026 — 07:39:05</p>
+          <p><strong>Base metodológica:</strong> Adaptación pedagógica autónoma de <em>El Método de Planificación que Realmente Funciona en la Vida Real</em> (Efecto Disciplina) con ampliación analítica, plantillas interactivas, 33 preguntas por niveles y verificación Clean Code.</p>
+          <p style="margin-bottom:0;"><strong>Nota de transparencia técnica:</strong> Este documento funciona 100 % sin conexión y sin dependencias externas. La exportación a PDF utiliza el motor de impresión nativo del navegador; si un visor integrado lo restringe, ábrelo directamente en Chrome/Safari/Firefox y pulsa <code>Ctrl+P</code> o <code>Cmd+P</code>.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Barra de navegación fija al final de cada pestaña (Anterior / Siguiente) -->
+    <nav class="tab-footer-nav" id="tabFooterNav" aria-label="Navegación entre pestañas">
+      <button type="button" class="btn" id="btnPrevTab">← Pestaña anterior</button>
+      <button type="button" class="btn btn-primary" id="btnNextTab">Siguiente pestaña →</button>
+    </nav>
+
+  </main>
+
+  <!-- Botones flotantes movibles (INICIO y ARRIBA) -->
+  <button type="button" class="floating-draggable" id="btnFloatHome" aria-label="Ir a Inicio (arrastrable)" title="Ir a INICIO (puedes arrastrarme)">🏠 INICIO</button>
+  <button type="button" class="floating-draggable" id="btnFloatTop" aria-label="Subir al comienzo de la pestaña actual (arrastrable)" title="Ir ARRIBA (puedes arrastrarme)">⬆️ ARRIBA</button>
+
+  <!-- Toast de notificaciones -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==========================================================================
+       PLANTILLA ÚNICA SVG HERO & CRÉDITOS (FORMATO VERTICAL 4:5 · 500x625)
+       Se extrae a cadena, se elimina del DOM y se monta con IDs únicos en cada host
+       ========================================================================== -->
+  <template id="hero-svg-template">
+    <svg viewBox="0 0 500 625" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="__UID__bgGlow" cx="50%" cy="46%" r="58%">
+          <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.85"/>
+          <stop offset="55%" stop-color="#0f172a" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#060a14" stop-opacity="1"/>
+        </radialGradient>
+        <linearGradient id="__UID__cyanViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="50%" stop-color="#818cf8"/>
+          <stop offset="100%" stop-color="#34d399"/>
+        </linearGradient>
+        <linearGradient id="__UID__shieldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0f172a" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#091326" stop-opacity="0.98"/>
+        </linearGradient>
+        <filter id="__UID__softGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Fondo espacial y cuadrícula de planificación -->
+      <rect width="500" height="625" fill="url(#__UID__bgGlow)"/>
+      <g stroke="#1e3a5f" stroke-width="0.8" opacity="0.45">
+        <line x1="0" y1="125" x2="500" y2="125"/>
+        <line x1="0" y1="250" x2="500" y2="250"/>
+        <line x1="0" y1="375" x2="500" y2="375"/>
+        <line x1="0" y1="500" x2="500" y2="500"/>
+        <line x1="125" y1="0" x2="125" y2="625"/>
+        <line x1="250" y1="0" x2="250" y2="625"/>
+        <line x1="375" y1="0" x2="375" y2="625"/>
+      </g>
+
+      <!-- Cabecera visual del lienzo 4:5 -->
+      <text x="250" y="44" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="800" letter-spacing="3" font-family="sans-serif">SISTEMA DE 1.440 MINUTOS REALES</text>
+      <text x="250" y="66" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600" font-family="sans-serif">5 PASOS · COLCHÓN 50% · VERSIÓN MÍNIMA · REVISIÓN 5 MIN</text>
+
+      <!-- Capa orbital exterior: Reloj de 24h / 1440 min (Rotación lenta) -->
+      <g class="svg-spin-slow">
+        <circle cx="250" cy="300" r="185" fill="none" stroke="#1e3a5f" stroke-width="2" stroke-dasharray="10 6"/>
+        <circle cx="250" cy="300" r="170" fill="none" stroke="url(#__UID__cyanViolet)" stroke-width="3" stroke-dasharray="90 22 45 22 140 30"/>
+        <!-- Nodos de los 5 pasos en órbita -->
+        <circle cx="250" cy="115" r="8" fill="#38bdf8" filter="url(#__UID__softGlow)"/>
+        <circle cx="426" cy="243" r="8" fill="#818cf8" filter="url(#__UID__softGlow)"/>
+        <circle cx="359" cy="450" r="8" fill="#34d399" filter="url(#__UID__softGlow)"/>
+        <circle cx="141" cy="450" r="8" fill="#fbbf24" filter="url(#__UID__softGlow)"/>
+        <circle cx="74" cy="243" r="8" fill="#38bdf8" filter="url(#__UID__softGlow)"/>
+      </g>
+
+      <!-- Capa orbital interior: Anillo de anclas diarias (Rotación inversa) -->
+      <g class="svg-spin-rev">
+        <circle cx="250" cy="300" r="132" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 10" opacity="0.8"/>
+        <polygon points="250,162 256,174 244,174" fill="#34d399"/>
+        <polygon points="250,438 256,426 244,426" fill="#34d399"/>
+      </g>
+
+      <!-- Flujos de energía conectando los pilares -->
+      <g fill="none" stroke-width="2" opacity="0.75">
+        <path d="M 90 150 Q 170 220 250 245" stroke="#38bdf8" class="svg-dash"/>
+        <path d="M 410 150 Q 330 220 250 245" stroke="#818cf8" class="svg-dash"/>
+        <path d="M 90 455 Q 170 385 250 355" stroke="#34d399" class="svg-dash"/>
+        <path d="M 410 455 Q 330 385 250 355" stroke="#fbbf24" class="svg-dash"/>
+      </g>
+
+      <!-- Elemento central protagonista: Escudo de Planificación Realista (Flotación suave) -->
+      <g class="svg-bob">
+        <path d="M250 198 L332 232 V300 C332 355 296 392 250 412 C204 392 168 355 168 300 V232 Z"
+              fill="url(#__UID__shieldFill)" stroke="url(#__UID__cyanViolet)" stroke-width="4" filter="url(#__UID__softGlow)"/>
+
+        <!-- Barra de Espacio Real vs Colchón 50% dentro del escudo -->
+        <rect x="196" y="254" width="108" height="16" rx="8" fill="#1e293b" stroke="#334155"/>
+        <rect x="198" y="256" width="52" height="12" rx="6" fill="#34d399"/>
+        <text x="250" y="246" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700" font-family="sans-serif">MÁXIMO PLANIFICABLE: 50%</text>
+
+        <!-- Emblema central: Día sin Cero (N / M / D) -->
+        <circle cx="250" cy="316" r="34" fill="#0a0e1a" stroke="#38bdf8" stroke-width="2.5" class="svg-pulse"/>
+        <text x="250" y="313" text-anchor="middle" fill="#38bdf8" font-size="15" font-weight="900" font-family="sans-serif">N · M · D</text>
+        <text x="250" y="329" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="800" font-family="sans-serif">CERO = 0</text>
+
+        <!-- Etiqueta base del escudo -->
+        <text x="250" y="374" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800" font-family="sans-serif">SOBREVIVE AL MIÉRCOLES</text>
+      </g>
+
+      <!-- Tarjetas flotantes de los 4 pilares en las esquinas -->
+      <g font-family="sans-serif">
+        <rect x="24" y="102" width="136" height="44" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="92" y="121" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="800">PASO 1 · REALIDAD</text>
+        <text x="92" y="136" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Peor martes + 50%</text>
+
+        <rect x="340" y="102" width="136" height="44" rx="10" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/>
+        <text x="408" y="121" text-anchor="middle" fill="#a5b4fc" font-size="10" font-weight="800">PASO 2 · ACCIÓN 5'</text>
+        <text x="408" y="136" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Verbo + Recurso + Nº</text>
+
+        <rect x="24" y="458" width="136" height="44" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+        <text x="92" y="477" text-anchor="middle" fill="#34d399" font-size="10" font-weight="800">PASO 3 · MÍNIMA</text>
+        <text x="92" y="492" text-anchor="middle" fill="#cbd5e1" font-size="9.5">10 min o 1 página</text>
+
+        <rect x="340" y="458" width="136" height="44" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="408" y="477" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="800">PASOS 4 y 5</text>
+        <text x="408" y="492" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Cita + Revisión 5 min</text>
+      </g>
+
+      <!-- Registro semanal inferior animado (L M X J V S D) -->
+      <g transform="translate(55, 534)" font-family="sans-serif">
+        <rect x="0" y="0" width="390" height="62" rx="12" fill="#0f172a" stroke="#1e3a5f" stroke-width="1.5"/>
+        <text x="195" y="18" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" letter-spacing="1.5">REGISTRO SEMANAL CONTINUO (SIN REINICIOS)</text>
+        <g transform="translate(26, 26)" font-size="11" font-weight="800" text-anchor="middle">
+          <rect x="0" y="0" width="38" height="26" rx="6" fill="#064e3b" stroke="#34d399"/><text x="19" y="17" fill="#34d399">L: N</text>
+          <rect x="50" y="0" width="38" height="26" rx="6" fill="#064e3b" stroke="#34d399"/><text x="69" y="17" fill="#34d399">M: M</text>
+          <rect x="100" y="0" width="38" height="26" rx="6" fill="#1e3a5f" stroke="#38bdf8"/><text x="119" y="17" fill="#38bdf8">X: M</text>
+          <rect x="150" y="0" width="38" height="26" rx="6" fill="#064e3b" stroke="#34d399"/><text x="169" y="17" fill="#34d399">J: N</text>
+          <rect x="200" y="0" width="38" height="26" rx="6" fill="#312e81" stroke="#818cf8"/><text x="219" y="17" fill="#a5b4fc">V: D</text>
+          <rect x="250" y="0" width="38" height="26" rx="6" fill="#064e3b" stroke="#34d399"/><text x="269" y="17" fill="#34d399">S: N</text>
+          <rect x="300" y="0" width="38" height="26" rx="6" fill="#064e3b" stroke="#34d399"/><text x="319" y="17" fill="#34d399">D: M</text>
+        </g>
+      </g>
+    </svg>
+  </template>
+
+  <script>
+    /* ==========================================================================
+       ARQUITECTURA MODULAR CLEAN CODE (SRP, FUNCIONES REDUCIDAS, SIN DEPENDENCIAS)
+       ========================================================================== */
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------------
+         1. DATOS DE LAS 33 PREGUNTAS Y RESPUESTAS (100% FIELES AL DOCUMENTO)
+         ------------------------------------------------------------------------ */
+      const QA_DATA = [
+        // NIVEL 1: BÁSICO (1 a 11)
+        { level: 1, levelLabel: 'Nivel 1 · Básico', num: 1, q: '1. ¿Por qué fracasan la mayoría de los planes diseñados el domingo por la noche?', a: 'Porque se escriben para una persona imaginaria que no se cansa, no tiene clases ni trabajo, no tiene días malos y no se distrae. La persona real que tiene que ejecutarlos choca con el miércoles.' },
+        { level: 1, levelLabel: 'Nivel 1 · Básico', num: 2, q: '2. ¿Qué conclusión equivocada suele sacar la gente cuando abandona un plan?', a: 'Que no tiene disciplina. Según el método, el fallo fue pedirle a la persona real algo que no cabía en su vida. (Esto no descarta que el sueño, la salud o el ánimo también influyan; véase 12.4.)' },
+        { level: 1, levelLabel: 'Nivel 1 · Básico', num: 3, q: '3. ¿Qué materiales necesitas para empezar?', a: 'Una hoja en blanco, cuaderno o libreta; algo para escribir; y cinco minutos cada noche antes de dormir.' },
+        { level: 1, levelLabel: 'Nivel 1 · Básico', num: 4, q: '4. ¿Qué es el «espacio real» y cómo se calcula?', a: 'Es el tiempo libre que queda en un día normal después de restar sueño, traslados, obligaciones fijas, necesidades básicas e imprevistos habituales. Se pasa todo a minutos y se resta de los 1.440 del día. En el caso de Marta, 120 minutos.' },
+        { level: 1, levelLabel: 'Nivel 1 · Básico', num: 5, q: '5. ¿Cuál es la pregunta filtro del Paso 1?', a: '«¿Podría cumplir esto en mi peor martes?» Si la respuesta es no, hay que hacer la actividad más pequeña.' },
+        { level: 1, levelLabel: 'Nivel 1 · Básico', num: 6, q: '6. ¿Qué diferencia hay entre una meta y una acción en el Paso 2?', a: 'La meta dice a dónde quieres llegar («aprender a programar»). La acción dice qué haces en los próximos cinco minutos («ver una lección, tomar notas y resolver tres ejercicios»).' },
+        { level: 1, levelLabel: 'Nivel 1 · Básico', num: 7, q: '7. ¿Qué es la versión mínima?', a: 'La versión reducida de un hábito que puedes cumplir en un día horrible: 10 minutos en lugar de 2 horas, una página en lugar de 20. Debe durar diez minutos o menos y no necesitar preparación.' },
+        { level: 1, levelLabel: 'Nivel 1 · Básico', num: 8, q: '8. ¿Por qué «mañana estudio» suele acabar en nada?', a: 'Porque «mañana» no es una hora, es una esperanza. Una cita real necesita hora exacta, ancla, actividad, lugar y duración.' },
+        { level: 1, levelLabel: 'Nivel 1 · Básico', num: 9, q: '9. ¿Qué es un ancla y qué ejemplos da la fuente?', a: 'Es una rutina que ya ocurre todos los días a la que enganchas la tarea nueva. Los ejemplos de la fuente: después de desayunar, al llegar a casa, después de cenar.' },
+        { level: 1, levelLabel: 'Nivel 1 · Básico', num: 10, q: '10. ¿Cuáles son las tres preguntas de la revisión nocturna y cuánto dura?', a: '¿Qué cumplí hoy? ¿Qué me frenó? ¿Qué voy a cambiar mañana? Dura cinco minutos, antes de dormir.' },
+        { level: 1, levelLabel: 'Nivel 1 · Básico', num: 11, q: '11. ¿Con cuántos hábitos conviene empezar?', a: '(Añadido.) Con uno o dos. La fuente advierte contra querer hacer seis o siete metas a la vez; con pocos hábitos, tu espacio real aguanta y puedes ver qué ajustar.' },
+
+        // NIVEL 2: AVANZADO (12 a 22)
+        { level: 2, levelLabel: 'Nivel 2 · Avanzado', num: 12, q: '12. ¿Qué ocurre cuando te sientas a trabajar con una tarea vaga como «estudiar inglés»?', a: 'Según la fuente, el cerebro primero tiene que decidir qué hacer (qué aplicación, vídeo o libro), esa decisión se siente como esfuerzo y busca la salida más fácil. Terminas viendo vídeos de gatos a los quince minutos.' },
+        { level: 2, levelLabel: 'Nivel 2 · Avanzado', num: 13, q: '13. ¿Cómo funciona la prueba de lectura externa?', a: 'Preguntas si otra persona que leyera tu nota sabría exactamente qué hacer sin preguntarte nada. Si no, sigue siendo un deseo. Se complementa con cuatro comprobaciones: verbo observable, recurso exacto, cantidad que marque el final y posibilidad de empezar ya.' },
+        { level: 2, levelLabel: 'Nivel 2 · Avanzado', num: 14, q: '14. ¿Por qué la versión mínima protege un hábito mejor que la perfección?', a: 'Porque un hábito se construye repitiéndolo, no haciéndolo perfecto. Lo que lo destruye es que un día malo se convierta en tres y luego en una semana. En el estudio de Lally et al., fallar una oportunidad suelta no afectó de forma importante al proceso; la irregularidad fuerte sí.' },
+        { level: 2, levelLabel: 'Nivel 2 · Avanzado', num: 15, q: '15. ¿Cuándo la versión mínima deja de ser una red de seguridad y se convierte en una señal de alarma?', a: '(Añadido.) Cuando más de la mitad de las sesiones, durante dos semanas seguidas, son mínimas. Significa que la versión normal es demasiado grande y hay que recalcular el espacio real.' },
+        { level: 2, levelLabel: 'Nivel 2 · Avanzado', num: 16, q: '16. ¿Por qué funciona colgar una tarea de rutinas como desayunar o cenar?', a: 'Porque esas rutinas ya existen cada día sin necesitar decisión. Al enganchar la tarea nueva a ellas, el «cuándo» ya está decidido y no dependes de acordarte.' },
+        { level: 2, levelLabel: 'Nivel 2 · Avanzado', num: 17, q: '17. ¿Qué diferencia hay entre una tarea sin hora y una con hora?', a: 'Sin hora es un deseo; con hora (y lugar, duración y ancla) es una cita contigo.' },
+        { level: 2, levelLabel: 'Nivel 2 · Avanzado', num: 18, q: '18. ¿Por qué empezar «de nuevo el lunes» impide avanzar?', a: 'Porque convierte cualquier tropiezo entre semana en abandono total hasta la semana siguiente y alimenta el bucle de plan nuevo, más ambicioso, fracaso y culpa. (Añadido.) Los estudios sobre «fresh start» muestran que el impulso de empezar tras un lunes o un cumpleaños es real y frecuente. El problema no es sentirlo, sino usarlo para abandonar lo que podías corregir esa misma noche.' },
+        { level: 2, levelLabel: 'Nivel 2 · Avanzado', num: 19, q: '19. La cena en casa siempre se alarga y no puedes empezar a las 19:00. ¿Cómo lo interpretas?', a: 'No como un fracaso personal, sino como información. Mueves la cita a las 20:00. (Añadido.) Y si una cita falla dos veces por el mismo motivo, cambias el plan, no a ti.' },
+        { level: 2, levelLabel: 'Nivel 2 · Avanzado', num: 20, q: '20. ¿Por qué solemos creer que las tareas llevarán menos tiempo del real?', a: 'Porque al planificar imaginamos que todo sale bien y olvidamos lo que suele cruzarse. En el estudio de Buehler et al. (1994), 37 estudiantes previeron 33,9 días para su trabajo de fin de carrera y tardaron 55,5. El Paso 1 lo corrige midiendo el día real en vez de imaginarlo.' },
+        { level: 2, levelLabel: 'Nivel 2 · Avanzado', num: 21, q: '21. ¿Cuándo se rompe realmente un plan según el Paso 5?', a: 'No cuando fallas un día, sino cuando dejas de corregirlo.' },
+        { level: 2, levelLabel: 'Nivel 2 · Avanzado', num: 22, q: '22. Una cita falla. ¿Cómo distingues si el problema es de claridad, de hora o de tamaño?', a: '(Añadido.) Si no sabías por dónde empezar, es de claridad (Paso 2). Si algo se cruzó o te quedaste sin energía siempre a esa hora, es de hora (Paso 4). Si el rato no te cabía ni en un día normal, es de tamaño (Pasos 1 y 3).' },
+
+        // NIVEL 3: PRO (23 a 33)
+        { level: 3, levelLabel: 'Nivel 3 · PRO', num: 23, q: '23. Tu plan es realista (Paso 1) pero, al sentarte, sigues procrastinando. ¿Qué paso falla?', a: 'El Paso 2. Aunque haya sitio en el horario, si la tarea sigue escrita de forma vaga, el cerebro evita la decisión. Se corrige escribiendo el recurso exacto, la acción física y la cantidad cerrada para los primeros cinco minutos.' },
+        { level: 3, levelLabel: 'Nivel 3 · PRO', num: 24, q: '24. ¿Cómo se combinan el Paso 1 y el Paso 3 en semanas de mucha carga?', a: 'El Paso 1 asegura que el plan normal quepa en el espacio real de un día difícil. El Paso 3 añade una red para los días extremos, donde incluso el plan realista pesa, de modo que el contador nunca baje a cero.' },
+        { level: 3, levelLabel: 'Nivel 3 · PRO', num: 25, q: '25. ¿Qué pasa si aplicas el Paso 4 a una meta vaga que no pasó por el Paso 2?', a: 'Tendrás una cita con hora exacta, pero llegarás a ella sin saber por dónde empezar. El Paso 4 depende de que el Paso 2 esté bien hecho.' },
+        { level: 3, levelLabel: 'Nivel 3 · PRO', num: 26, q: '26. ¿Por qué la revisión debe durar solo cinco minutos y hacerse antes de dormir?', a: 'Porque su brevedad la hace sostenible incluso en días de cansancio, y hacerla al final del día permite leer información fresca sobre qué te frenó y ajustar el día siguiente antes de que el desánimo te haga abandonar la semana. (Añadido.) Una revisión de veinte minutos suele dejar de hacerse.' },
+        { level: 3, levelLabel: 'Nivel 3 · PRO', num: 27, q: '27. Una cita falla varias veces. ¿Cómo decides si ajustar el Paso 3 o el Paso 4?', a: 'Mira el obstáculo escrito en la revisión. Si es un choque de horarios, se ajusta el Paso 4 (se mueve la hora). Si es cansancio puntual, se activa el Paso 3 (la mínima). Si es cansancio constante a esa hora, hay que mover la cita (Paso 4) y quizá bajar la normal (Paso 3).' },
+        { level: 3, levelLabel: 'Nivel 3 · PRO', num: 28, q: '28. ¿Qué papel tiene la decisión anticipada en todo el método?', a: 'Es el hilo conductor. El Paso 2 decide qué hacer. El Paso 3 decide qué hacer en los días malos (en lugar de si abandonas). El Paso 4 decide cuándo y dónde. El Paso 5 decide qué cambiar mañana. Cada decisión tomada con la cabeza fría es una menos que negociar cansado.' },
+        { level: 3, levelLabel: 'Nivel 3 · PRO', num: 29, q: '29. Tienes turnos rotativos y no existe un «día normal». ¿Cómo aplicas el método?', a: '(Añadido.) Haces una auditoría por cada tipo de día (turno de mañana, de tarde, libre), con su espacio real y sus anclas. La noche anterior eliges qué tipo de día es el siguiente y sigues el mini plan correspondiente.' },
+        { level: 3, levelLabel: 'Nivel 3 · PRO', num: 30, q: '30. Alguien dice: «No tengo tiempo para dos horas de estudio, así que dejo el curso». ¿Qué errores comete?', a: 'Dos: aplica la mentalidad de todo o nada en lugar de una versión mínima (10 minutos), y evalúa su tiempo desde una fantasía en lugar de ajustar el tamaño de la tarea a su espacio real.' },
+        { level: 3, levelLabel: 'Nivel 3 · PRO', num: 31, q: '31. ¿Cómo cambia el Paso 5 la relación con el error?', a: 'Sustituye la culpa y la etiqueta «no tengo disciplina» por observación práctica. El fallo deja de ser un veredicto sobre tu carácter y se convierte en un dato para reubicar o simplificar la tarea. En el caso de Marta, «me dormí en el sofá» llevó a un cambio de lugar, no a «tengo que esforzarme más».' },
+        { level: 3, levelLabel: 'Nivel 3 · PRO', num: 32, q: '32. ¿Qué respaldo tiene el método y qué no?', a: '(Añadido.) Tienen respaldo en la investigación las piezas sueltas: la tendencia a subestimar plazos (Buehler et al.), el efecto de decidir antes cuándo y dónde (Gollwitzer y Sheeran) y que un fallo aislado no estropea la formación de un hábito (Lally et al.). No conozco estudios que evalúen los cinco pasos como paquete, ni que prueben la versión mínima o la revisión nocturna tal como los presenta el vídeo. Por eso conviene tratarlo como una hipótesis razonable que compruebas con tus propios datos.' },
+        { level: 3, levelLabel: 'Nivel 3 · PRO', num: 33, q: '33. ¿Cuál es el indicador definitivo de que dominas el método?', a: 'Haber superado el miércoles y encadenar semanas sin necesitar empezar de cero cada lunes, con un plan vivo que se ajusta cada noche a tu realidad. (Añadido.) En números: casi todos los días con algo hecho (normal, mínimo o descanso decidido), cero reinicios, al menos un ajuste escrito por semana y menos de la mitad de las sesiones en versión mínima.' }
+      ];
+
+      /* ------------------------------------------------------------------------
+         2. GESTIÓN SEGURA DE PERSISTENCIA (localStorage CON FALLBACK EN MEMORIA)
+         ------------------------------------------------------------------------ */
+      const StorageSafe = (function () {
+        const memoryStore = {};
+        const PREFIX = 'plan_realista_v001_';
+
+        function get(key, fallback) {
+          try {
+            const raw = window.localStorage.getItem(PREFIX + key);
+            return raw !== null ? JSON.parse(raw) : fallback;
+          } catch (e) {
+            return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback;
+          }
+        }
+
+        function set(key, value) {
+          memoryStore[key] = value;
+          try {
+            window.localStorage.setItem(PREFIX + key, JSON.stringify(value));
+          } catch (e) {
+            // Silencioso si localStorage está bloqueado en entorno restringido
+          }
+        }
+
+        return { get, set };
+      })();
+
+      /* ------------------------------------------------------------------------
+         3. GESTIÓN DE NOTIFICACIONES (TOAST) Y COPIA AL PORTAPAPELES
+         ------------------------------------------------------------------------ */
+      let toastTimer = null;
+      function showToast(message) {
+        const toastEl = document.getElementById('toast');
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      function copyTextContent(text) {
+        if (!text) return;
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast('✅ Copiado al portapapeles'))
+            .catch(() => fallbackExecCopy(text));
+        } else {
+          fallbackExecCopy(text);
+        }
+      }
+
+      function fallbackExecCopy(text) {
+        try {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(area);
+          if (ok) {
+            showToast('✅ Copiado al portapapeles');
+          } else {
+            showToast('⚠️ Selecciona el texto manualmente para copiar');
+          }
+        } catch (err) {
+          showToast('⚠️ Selecciona el texto manualmente para copiar');
+        }
+      }
+
+      /* ------------------------------------------------------------------------
+         4. PLANTILLA ÚNICA SVG (EXTRACCIÓN, IDs ÚNICOS, MONTAJE Y REPARACIÓN)
+         ------------------------------------------------------------------------ */
+      const SvgManager = (function () {
+        let templateMarkup = '';
+        let isPaused = false;
+
+        function initTemplate() {
+          const tpl = document.getElementById('hero-svg-template');
+          if (!tpl) return;
+          templateMarkup = tpl.innerHTML.trim();
+          // Eliminar del DOM la fuente oculta para evitar animaciones invisibles en segundo plano
+          tpl.remove();
+        }
+
+        function buildFallbackDataImg() {
+          if (!templateMarkup) return '';
+          const clean = templateMarkup.replace(/__UID__/g, 'fb_');
+          return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(clean);
+        }
+
+        function mountInstance(hostId, uidPrefix) {
+          const host = document.getElementById(hostId);
+          if (!host || !templateMarkup) return;
+          try {
+            const uniqueSvg = templateMarkup.replace(/__UID__/g, uidPrefix);
+            host.innerHTML = uniqueSvg;
+            const svgEl = host.querySelector('svg');
+            if (!svgEl) throw new Error('SVG no montado');
+            if (isPaused) {
+              svgEl.classList.add('svg-paused');
+            }
+          } catch (e) {
+            // Mecanismo alternativo con imagen SVG mediante data:
+            const img = document.createElement('img');
+            img.src = buildFallbackDataImg();
+            img.alt = host.getAttribute('aria-label') || 'Ilustración del tutorial';
+            host.innerHTML = '';
+            host.appendChild(img);
+          }
+        }
+
+        function ensureVisibleSvg() {
+          const activeSec = document.querySelector('.tab-section.active');
+          if (!activeSec) return;
+          if (activeSec.id === 'tab-inicio') {
+            const h1 = document.getElementById('svg-host-inicio');
+            if (h1 && !h1.querySelector('svg, img')) {
+              mountInstance('svg-host-inicio', 'hero_ini_');
+            }
+          }
+          if (activeSec.id === 'tab-creditos') {
+            const h2 = document.getElementById('svg-host-creditos');
+            if (h2 && !h2.querySelector('svg, img')) {
+              mountInstance('svg-host-creditos', 'hero_cred_');
+            }
+          }
+        }
+
+        function mountAllForPrint() {
+          mountInstance('svg-host-inicio', 'hero_ini_');
+          mountInstance('svg-host-creditos', 'hero_cred_');
+        }
+
+        function toggleAnimation() {
+          isPaused = !isPaused;
+          document.querySelectorAll('.svg-stage svg').forEach((svg) => {
+            svg.classList.toggle('svg-paused', isPaused);
+          });
+          showToast(isPaused ? '⏸️ Animación pausada' : '▶️ Animación reanudada');
+        }
+
+        function setPausedState(paused) {
+          isPaused = paused;
+          document.querySelectorAll('.svg-stage svg').forEach((svg) => {
+            svg.classList.toggle('svg-paused', isPaused);
+          });
+        }
+
+        return {
+          initTemplate,
+          mountInstance,
+          ensureVisibleSvg,
+          mountAllForPrint,
+          toggleAnimation,
+          setPausedState,
+          getPausedState: () => isPaused
+        };
+      })();
+
+      /* ------------------------------------------------------------------------
+         5. NAVEGACIÓN SPA POR PESTAÑAS, PANEL ÍNDICE (#dr) Y BOTONES ANTERIOR/SIGUIENTE
+         ------------------------------------------------------------------------ */
+      const TAB_CONFIG = [
+        { id: 'inicio', label: 'INICIO' },
+        { id: 'fundamentos', label: 'Fundamentos y Test' },
+        { id: 'paso1', label: 'Paso 1: Espacio Real' },
+        { id: 'pasos23', label: 'Pasos 2 y 3: Acción y Mínima' },
+        { id: 'pasos45', label: 'Pasos 4 y 5: Citas y Revisión' },
+        { id: 'sistema', label: 'Sistema y Plan 14 Días' },
+        { id: 'caso-marta', label: 'Caso Marta' },
+        { id: 'casos', label: '10 Casos Prácticos' },
+        { id: 'proyectos', label: '10 Proyectos' },
+        { id: 'prompts', label: 'PROMPTS' },
+        { id: 'qa', label: '33 Preguntas (Q&A)' },
+        { id: 'errores', label: 'ERRORES' },
+        { id: 'glosario', label: 'Glosario' },
+        { id: 'fuentes', label: 'FUENTES' },
+        { id: 'creditos', label: 'CRÉDITOS' }
+      ];
+
+      let currentTabIndex = 0;
+
+      function updateTopbarOffset() {
+        const topbar = document.getElementById('topbar');
+        const dr = document.getElementById('dr');
+        if (topbar && dr) {
+          dr.style.top = topbar.offsetHeight + 'px';
+        }
+      }
+
+      function goToTab(index, skipHash) {
+        const sections = Array.from(document.querySelectorAll('.tab-section'));
+        if (index < 0 || index >= sections.length) return;
+        currentTabIndex = index;
+
+        sections.forEach((sec, i) => {
+          sec.classList.toggle('active', i === index);
+        });
+
+        // Actualizar chips de la barra superior
+        const chips = document.querySelectorAll('#tabsNav .chip');
+        chips.forEach((chip, i) => {
+          const isActive = i === index;
+          chip.classList.toggle('active', isActive);
+          chip.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive && chip.scrollIntoView) {
+            chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        });
+
+        // Actualizar resaltado en el panel lateral Índice (#dr)
+        const drLinks = document.querySelectorAll('#drLinks a');
+        drLinks.forEach((a, i) => {
+          a.classList.toggle('on', i === index);
+        });
+
+        // Actualizar botones Anterior / Siguiente al pie de cada pestaña
+        const btnPrev = document.getElementById('btnPrevTab');
+        const btnNext = document.getElementById('btnNextTab');
+        if (btnPrev) {
+          btnPrev.style.visibility = index > 0 ? 'visible' : 'hidden';
+          if (index > 0) {
+            btnPrev.textContent = '← ' + TAB_CONFIG[index - 1].label;
+          }
+        }
+        if (btnNext) {
+          btnNext.style.visibility = index < TAB_CONFIG.length - 1 ? 'visible' : 'hidden';
+          if (index < TAB_CONFIG.length - 1) {
+            btnNext.textContent = TAB_CONFIG[index + 1].label + ' →';
+          }
+        }
+
+        // Montar SVG animado correspondiente si estamos en INICIO o CRÉDITOS
+        const activeId = TAB_CONFIG[index].id;
+        if (activeId === 'inicio') {
+          SvgManager.mountInstance('svg-host-inicio', 'hero_ini_');
+        } else if (activeId === 'creditos') {
+          SvgManager.mountInstance('svg-host-creditos', 'hero_cred_');
+        }
+
+        if (!skipHash) {
+          try {
+            history.replaceState(null, '', '#' + activeId);
+          } catch (e) { /* Ignorar si file:// restringe history */ }
+        }
+
+        StorageSafe.set('activeTab', activeId);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateReadingProgress();
+      }
+
+      function initNavigationAndDrawer() {
+        const tabsNav = document.getElementById('tabsNav');
+        const drLinks = document.getElementById('drLinks');
+        const sections = Array.from(document.querySelectorAll('.tab-section'));
+
+        // Crear chips de pestañas
+        TAB_CONFIG.forEach((tab, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip';
+          btn.textContent = tab.label;
+          btn.setAttribute('role', 'tab');
+          btn.addEventListener('click', () => goToTab(idx));
+          tabsNav.appendChild(btn);
+        });
+
+        // Crear entradas del Índice lateral dinámicamente desde las secciones reales (data-t o h2)
+        sections.forEach((sec, idx) => {
+          const a = document.createElement('a');
+          const titleText = sec.dataset.t || (sec.querySelector('h2') ? sec.querySelector('h2').textContent : TAB_CONFIG[idx].label);
+          a.textContent = (idx === 0 ? '' : idx + '. ') + titleText;
+          a.setAttribute('tabindex', '0');
+          a.addEventListener('click', () => {
+            goToTab(idx);
+            toggleDrawer(false);
+          });
+          a.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              goToTab(idx);
+              toggleDrawer(false);
+            }
+          });
+          drLinks.appendChild(a);
+        });
+
+        // Control del panel Índice (#dr)
+        const dr = document.getElementById('dr');
+        const mb = document.getElementById('mb');
+        const backdrop = document.getElementById('drawerBackdrop');
+        const closeBtn = document.getElementById('drawerCloseBtn');
+        const homeIndexBtn = document.getElementById('ix');
+
+        function toggleDrawer(forceState) {
+          const willOpen = typeof forceState === 'boolean' ? forceState : !dr.classList.contains('o');
+          dr.classList.toggle('o', willOpen);
+          backdrop.classList.toggle('visible', willOpen);
+          mb.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          updateTopbarOffset();
+        }
+
+        mb.addEventListener('click', () => toggleDrawer());
+        if (homeIndexBtn) homeIndexBtn.addEventListener('click', () => toggleDrawer(true));
+        if (closeBtn) closeBtn.addEventListener('click', () => toggleDrawer(false));
+        backdrop.addEventListener('click', () => toggleDrawer(false));
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') toggleDrawer(false);
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('#dr, #mb, #ix')) {
+            toggleDrawer(false);
+          }
+        });
+
+        // Botones Anterior / Siguiente al final de cada pestaña
+        document.getElementById('btnPrevTab').addEventListener('click', () => goToTab(currentTabIndex - 1));
+        document.getElementById('btnNextTab').addEventListener('click', () => goToTab(currentTabIndex + 1));
+
+        // Logo superior lleva a Inicio
+        document.getElementById('brandHomeLink').addEventListener('click', (e) => {
+          e.preventDefault();
+          goToTab(0);
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         6. RENDERIZADO DE LAS 33 PREGUNTAS (Q&A) — DEFAULT TODAS PLEGADAS
+         ------------------------------------------------------------------------ */
+      function initQA() {
+        const container = document.getElementById('qaContainer');
+        if (!container) return;
+
+        let currentLevel = 0;
+        QA_DATA.forEach((item) => {
+          if (item.level !== currentLevel) {
+            currentLevel = item.level;
+            const heading = document.createElement('h3');
+            heading.textContent = item.levelLabel;
+            heading.style.marginTop = '20px';
+            container.appendChild(heading);
+          }
+
+          const card = document.createElement('div');
+          card.className = 'qa-item'; // Default: plegada (sin clase .open)
+
+          const qBtn = document.createElement('button');
+          qBtn.type = 'button';
+          qBtn.className = 'qa-question';
+          qBtn.setAttribute('aria-expanded', 'false');
+
+          const qSpan = document.createElement('span');
+          qSpan.textContent = item.q;
+
+          const chev = document.createElement('span');
+          chev.className = 'qa-chevron';
+          chev.textContent = '▼';
+
+          qBtn.appendChild(qSpan);
+          qBtn.appendChild(chev);
+
+          const ansDiv = document.createElement('div');
+          ansDiv.className = 'qa-answer';
+          const ansP = document.createElement('p');
+          ansP.style.margin = '0';
+          ansP.textContent = item.a;
+          ansDiv.appendChild(ansP);
+
+          qBtn.addEventListener('click', () => {
+            const isOpen = card.classList.toggle('open');
+            qBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          });
+
+          card.appendChild(qBtn);
+          card.appendChild(ansDiv);
+          container.appendChild(card);
+        });
+
+        document.getElementById('btnExpandAllQA').addEventListener('click', () => {
+          container.querySelectorAll('.qa-item').forEach((el) => {
+            el.classList.add('open');
+            const btn = el.querySelector('.qa-question');
+            if (btn) btn.setAttribute('aria-expanded', 'true');
+          });
+        });
+
+        document.getElementById('btnCollapseAllQA').addEventListener('click', () => {
+          container.querySelectorAll('.qa-item').forEach((el) => {
+            el.classList.remove('open');
+            const btn = el.querySelector('.qa-question');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         7. CALCULADORA DE ESPACIO REAL (PASO 1)
+         ------------------------------------------------------------------------ */
+      function initCalculator() {
+        const ids = ['calcSleep', 'calcHygiene', 'calcCommute', 'calcWork', 'calcHome', 'calcFamily', 'calcBuffer'];
+        const inputs = ids.map((id) => document.getElementById(id)).filter(Boolean);
+        if (!inputs.length) return;
+
+        function recalculate() {
+          const occupied = inputs.reduce((acc, inp) => {
+            const val = Math.max(0, parseInt(inp.value, 10) || 0);
+            return acc + val;
+          }, 0);
+          const realSpace = Math.max(0, 1440 - occupied);
+          const maxPlan = Math.floor(realSpace / 2);
+          const margin = realSpace - maxPlan;
+
+          document.getElementById('calcRealOut').textContent = realSpace + ' min';
+          document.getElementById('calcOccupiedOut').textContent = 'Ocupado: ' + occupied + ' / 1.440';
+          document.getElementById('calcMaxOut').textContent = maxPlan + ' min';
+          document.getElementById('calcMarginOut').textContent = margin + ' min';
+        }
+
+        inputs.forEach((inp) => inp.addEventListener('input', recalculate));
+        recalculate();
+      }
+
+      /* ------------------------------------------------------------------------
+         8. LISTAS DE COMPROBACIÓN PERSISTENTES
+         ------------------------------------------------------------------------ */
+      function initChecklists() {
+        const saved = StorageSafe.get('checks', {});
+        document.querySelectorAll('.check-item[data-check-id]').forEach((label) => {
+          const id = label.dataset.checkId;
+          const cb = label.querySelector('input[type="checkbox"]');
+          if (!cb) return;
+          if (saved[id]) {
+            cb.checked = true;
+            label.classList.add('checked');
+          }
+          cb.addEventListener('change', () => {
+            label.classList.toggle('checked', cb.checked);
+            const current = StorageSafe.get('checks', {});
+            current[id] = cb.checked;
+            StorageSafe.set('checks', current);
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         9. BUSCADOR INTERNO EN TODAS LAS PESTAÑAS
+         ------------------------------------------------------------------------ */
+      function initSearch() {
+        const input = document.getElementById('searchInput');
+        const clearBtn = document.getElementById('searchClear');
+        const banner = document.getElementById('searchResultsBanner');
+        if (!input || !banner) return;
+
+        function performSearch() {
+          const term = input.value.trim().toLowerCase();
+          clearBtn.style.display = term ? 'block' : 'none';
+          if (term.length < 2) {
+            banner.classList.remove('visible');
+            banner.innerHTML = '';
+            return;
+          }
+
+          const sections = Array.from(document.querySelectorAll('.tab-section'));
+          const hits = [];
+
+          sections.forEach((sec, idx) => {
+            const text = sec.textContent || '';
+            const pos = text.toLowerCase().indexOf(term);
+            if (pos !== -1) {
+              const start = Math.max(0, pos - 45);
+              const end = Math.min(text.length, pos + term.length + 75);
+              const snippet = text.slice(start, end).replace(/\s+/g, ' ').trim();
+              hits.push({
+                idx,
+                tabLabel: TAB_CONFIG[idx].label,
+                snippet
+              });
+            }
+          });
+
+          banner.innerHTML = '';
+          const header = document.createElement('div');
+          header.style.fontWeight = '700';
+          header.style.color = 'var(--accent)';
+          header.textContent = hits.length
+            ? `🔍 ${hits.length} pestaña(s) contienen «${input.value.trim()}»:`
+            : `🔍 Sin resultados para «${input.value.trim()}».`;
+          banner.appendChild(header);
+
+          hits.forEach((hit) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'search-hit';
+            btn.innerHTML = `<strong>${hit.tabLabel}:</strong> …${escapeHtml(hit.snippet)}…`;
+            btn.addEventListener('click', () => {
+              goToTab(hit.idx);
+            });
+            banner.appendChild(btn);
+          });
+
+          banner.classList.add('visible');
+        }
+
+        input.addEventListener('input', performSearch);
+        clearBtn.addEventListener('click', () => {
+          input.value = '';
+          performSearch();
+          input.focus();
+        });
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[ch]));
+      }
+
+      /* ------------------------------------------------------------------------
+         10. CONTROLES DE ACCESIBILIDAD (TAMAÑO LETRA, TEMA, IMPRESIÓN / PDF)
+         ------------------------------------------------------------------------ */
+      function initAccessibilityAndPrint() {
+        let fontSize = StorageSafe.get('fontSize', 16);
+        function applyFontSize(size) {
+          fontSize = Math.min(22, Math.max(13, size));
+          document.documentElement.style.setProperty('--font-size-base', fontSize + 'px');
+          StorageSafe.set('fontSize', fontSize);
+          updateTopbarOffset();
+        }
+        applyFontSize(fontSize);
+
+        document.getElementById('btnFontDec').addEventListener('click', () => applyFontSize(fontSize - 1));
+        document.getElementById('btnFontInc').addEventListener('click', () => applyFontSize(fontSize + 1));
+
+        // Tema oscuro / claro
+        const savedTheme = StorageSafe.get('theme', 'dark');
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.getElementById('btnTheme').addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-theme');
+          const next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          StorageSafe.set('theme', next);
+        });
+
+        // Preparación de impresión y PDF
+        let closedQaBeforePrint = [];
+        let wasPausedBeforePrint = false;
+
+        function preparePrintState() {
+          SvgManager.mountAllForPrint();
+          wasPausedBeforePrint = SvgManager.getPausedState();
+          SvgManager.setPausedState(true);
+
+          closedQaBeforePrint = [];
+          document.querySelectorAll('.qa-item').forEach((item, idx) => {
+            if (!item.classList.contains('open')) {
+              closedQaBeforePrint.push(idx);
+              item.classList.add('open');
+            }
+          });
+        }
+
+        function restoreAfterPrint() {
+          const qaItems = document.querySelectorAll('.qa-item');
+          closedQaBeforePrint.forEach((idx) => {
+            if (qaItems[idx]) qaItems[idx].classList.remove('open');
+          });
+          SvgManager.setPausedState(wasPausedBeforePrint);
+        }
+
+        window.addEventListener('beforeprint', preparePrintState);
+        window.addEventListener('afterprint', restoreAfterPrint);
+
+        document.getElementById('btnPrint').addEventListener('click', () => {
+          try {
+            preparePrintState();
+            window.print();
+          } catch (e) {
+            restoreAfterPrint();
+            showToast('Abre este archivo directamente en el navegador y utiliza Ctrl+P o Cmd+P');
+          }
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         11. BOTONES FLOTANTES ARRASTRABLES (INICIO Y ARRIBA)
+         ------------------------------------------------------------------------ */
+      function makeDraggableButton(btnId, onTapAction) {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+
+        let isDragging = false;
+        let hasMoved = false;
+        let startX = 0;
+        let startY = 0;
+        let origLeft = 0;
+        let origTop = 0;
+
+        btn.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          hasMoved = false;
+          startX = e.clientX;
+          startY = e.clientY;
+          const rect = btn.getBoundingClientRect();
+          origLeft = rect.left;
+          origTop = rect.top;
+          btn.setPointerCapture(e.pointerId);
+        });
+
+        btn.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+            hasMoved = true;
+            const maxLeft = window.innerWidth - btn.offsetWidth - 6;
+            const maxTop = window.innerHeight - btn.offsetHeight - 6;
+            const newLeft = Math.min(Math.max(6, origLeft + dx), maxLeft);
+            const newTop = Math.min(Math.max(6, origTop + dy), maxTop);
+            btn.style.left = newLeft + 'px';
+            btn.style.top = newTop + 'px';
+            btn.style.right = 'auto';
+            btn.style.bottom = 'auto';
+          }
+        });
+
+        btn.addEventListener('pointerup', (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          try { btn.releasePointerCapture(e.pointerId); } catch (err) {}
+          if (!hasMoved) {
+            onTapAction();
+          }
+        });
+      }
+
+      function initFloatingButtons() {
+        makeDraggableButton('btnFloatHome', () => goToTab(0));
+        makeDraggableButton('btnFloatTop', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         12. BARRA DE PROGRESO DE LECTURA Y DELEGACIÓN DE BOTONES COPIAR
+         ------------------------------------------------------------------------ */
+      function updateReadingProgress() {
+        const bar = document.getElementById('readingProgressBar');
+        if (!bar) return;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 100;
+        bar.style.width = pct + '%';
+      }
+
+      function initCopyButtonsAndSvgToggles() {
+        document.addEventListener('click', (e) => {
+          const copyBtn = e.target.closest('[data-copy-target]');
+          if (copyBtn) {
+            const targetEl = document.getElementById(copyBtn.dataset.copyTarget);
+            if (targetEl) {
+              copyTextContent(targetEl.textContent);
+            }
+          }
+
+          const toggleSvgBtn = e.target.closest('[data-toggle-svg]');
+          if (toggleSvgBtn) {
+            SvgManager.toggleAnimation();
+          }
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         13. ARRANQUE PRINCIPAL Y RESOLUCIÓN DE FRAGMENTOS DE URL
+         ------------------------------------------------------------------------ */
+      function resolveInitialTabIndex() {
+        const hash = (window.location.hash || '').replace('#', '').toLowerCase();
+        if (hash) {
+          const found = TAB_CONFIG.findIndex((t) => t.id === hash);
+          if (found !== -1) return found;
+        }
+        const savedId = StorageSafe.get('activeTab', 'inicio');
+        const savedIdx = TAB_CONFIG.findIndex((t) => t.id === savedId);
+        return savedIdx !== -1 ? savedIdx : 0;
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        SvgManager.initTemplate();
+        initNavigationAndDrawer();
+        initQA();
+        initCalculator();
+        initChecklists();
+        initSearch();
+        initAccessibilityAndPrint();
+        initFloatingButtons();
+        initCopyButtonsAndSvgToggles();
+
+        const initialIdx = resolveInitialTabIndex();
+        goToTab(initialIdx, true);
+        updateTopbarOffset();
+
+        window.addEventListener('scroll', updateReadingProgress, { passive: true });
+        window.addEventListener('resize', updateTopbarOffset, { passive: true });
+        window.addEventListener('hashchange', () => {
+          const idx = resolveInitialTabIndex();
+          goToTab(idx, true);
+        });
+
+        // Comprobación periódica que repara un contenedor SVG visible que haya quedado vacío
+        setInterval(() => SvgManager.ensureVisibleSvg(), 2500);
+      });
+    })();
+  </script>
+</body>
+</html>
